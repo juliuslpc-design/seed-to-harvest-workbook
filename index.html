@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seed to Harvest Workbook</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, faith-filled coaching: a workbook people pray, study and act on
+   IDEA seed to harvest: you are a seed, your words and habits are seeds, the path runs from soil to wheat
+   PICTURE home: the 12-station path from soil to harvest; each module: its diagrams plus a memory verse
+   COLOUR white ground, deep field-green bands, soil brown accents, wheat gold progress, leaf green actions
+   TYPE Archivo 800 display + Source Sans 3 text; verses in an italic serif
+   LAYOUT laptop: sticky module rail left, reading column right; phone: top bar + drawer, stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f140f);--ink:light-dark(#1c1c1c,#eef2ea);--mute:light-dark(#57524a,#b3bba9);--line:light-dark(#e6dccb,#2a3a2c);--panel:light-dark(#faf6ee,#151d15);--band:light-dark(#1F4A2C,#17371e);--red:light-dark(#7A4A1E,#E0B06A);--gold:#D9A441;--goldt:light-dark(#f8eed8,#3a2e14);--teal:light-dark(#2F7A45,#9fd8b0);--tealt:light-dark(#e7f2ea,#13261a);--z1:#5A3A1A;--z2:#8A5A2B;--z3:#2F7A45;--z4:#D9A441;--z5:#D9A441;--z6:#D9A441;--z7:#D9A441}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3vw,30px);font-weight:800;margin:0 0 14px}
+h3{font-size:19px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 12px}
+a{color:var(--red)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.app{display:grid;grid-template-columns:minmax(0,1fr)}
+.rail{display:none}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--band);color:#fff}
+.top b{font-family:Archivo,sans-serif;font-size:18px;flex:1}
+.top button{background:#fff;color:var(--band);border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700}
+.drawer{position:fixed;inset:0;z-index:30;background:rgb(0 0 0/.45);display:none}
+.drawer.on{display:block}
+.drawer .railin{position:absolute;left:0;top:0;bottom:0;width:min(330px,88vw);background:var(--bg);overflow:auto;padding:14px}
+.railin a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.railin a:hover{background:var(--panel)}
+.railin a.cur{background:var(--goldt);font-weight:700}
+.railin .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;border:2px solid var(--line)}
+.railin .n.ok{background:var(--gold);border-color:var(--gold);color:#1c1c1c}
+.railin .ptl{margin:16px 10px 4px;font-weight:700;font-size:14px;color:var(--mute)}
+.railin .tools a{font-weight:600}
+@media(min-width:980px){.app{grid-template-columns:290px minmax(0,1fr)}.rail{display:block;position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line)}.rail .railin{padding:18px 12px 40px}.top{display:none}}
+.brand{padding:6px 10px 12px;font-family:Archivo,sans-serif;font-weight:800;font-size:20px;line-height:1.1}
+.brand small{display:block;font-family:"Source Sans 3",sans-serif;font-weight:400;font-size:14px;color:var(--mute);margin-top:4px}
+main{min-height:100vh}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1000px}
+.hero{background:var(--band);color:#fff}
+.hero a{color:#fff}
+.hero .lab{font-weight:600;font-size:15px;opacity:.92;margin:0 0 14px}
+.hero .big{font-size:clamp(19px,2.2vw,23px);line-height:1.4;margin:14px 0 18px;max-width:46ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid rgb(255 255 255/.55);background:transparent;color:#fff;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.pill.solid{background:#fff;color:var(--band);border-color:#fff}
+.pill.okd{background:var(--gold);color:#1c1c1c;border-color:var(--gold)}
+.sec{margin:0 0 40px}
+.lead{font-size:19px;max-width:68ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,24px);margin:0 0 18px}
+.vt{font-family:Archivo,sans-serif;font-weight:700;font-size:18px;margin:0 0 14px}
+.vnote{color:var(--mute);font-size:15px;margin:12px 0 0}
+.pts{display:grid;gap:14px}
+.pt{border-bottom:1px solid var(--line);padding:0 0 14px}
+.pt:last-child{border:0}
+.pt p{margin:0;max-width:70ch}
+.pt ul{margin:6px 0 0;padding-left:20px}
+.pt li{margin:6px 0;max-width:68ch}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.story{background:var(--goldt);border-radius:14px;padding:16px 18px}
+.hook{font-family:Archivo,sans-serif;font-weight:700;font-size:20px;line-height:1.3;background:var(--tealt);color:var(--ink);border-radius:14px;padding:18px 20px}
+.hook span{display:block;font-family:"Source Sans 3",sans-serif;font-weight:600;font-size:14px;color:var(--teal);margin-bottom:6px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;line-height:1.45}
+.checks input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--teal)}
+.checks label:has(input:checked){background:var(--tealt);border-color:color-mix(in srgb,var(--teal) 40%,transparent)}
+.checks label:has(input:checked) span{color:var(--mute);text-decoration:line-through}
+.drill{margin-top:14px;border-left:0;background:var(--band);color:#fff;border-radius:14px;padding:16px 18px;font-weight:600}
+textarea,input[type=text]{width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+textarea{min-height:84px;resize:vertical}
+.fl{display:grid;gap:6px;margin:0 0 14px}
+.fl b{font-weight:600}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:700}
+.btn.p{background:var(--teal);border-color:var(--teal);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{min-height:190px;display:grid;place-items:center;text-align:center;padding:26px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-size:20px;line-height:1.4;cursor:pointer;width:100%}
+.card.a{background:var(--goldt);border-color:var(--gold)}
+.card small{display:block;font-size:14px;color:var(--mute);margin-top:12px}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px;background:var(--bg)}
+.q p{font-weight:700;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);line-height:1.35}
+.opt.r{background:var(--tealt);border-color:var(--teal);font-weight:700}
+.opt.w{border-color:var(--red);text-decoration:line-through}
+.why{margin:10px 0 0;color:var(--mute)}
+.ev{border:2px dashed color-mix(in srgb,var(--teal) 45%,transparent);background:var(--tealt);border-radius:16px;padding:18px 20px}
+.ev h3{color:var(--teal)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pager a{flex:1 1 240px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.pager a span{display:block;color:var(--mute);font-size:14px}
+.v-cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.v-cards div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.v-cards b{display:block;font-family:Archivo,sans-serif;font-size:17px;color:var(--red);margin-bottom:4px}
+.v-cards span{font-size:15px;color:var(--mute);line-height:1.35}
+.v-form{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.v-form .tk{background:var(--band);color:#fff;border-radius:14px;padding:12px 16px;text-align:center;min-width:110px}
+.v-form .tk b{display:block;font-family:Archivo,sans-serif;font-size:clamp(28px,4vw,40px);line-height:1}
+.v-form .tk span{font-size:14px}
+.v-form .op{font-family:Archivo,sans-serif;font-size:34px;font-weight:800;color:var(--red)}
+.v-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.v-flow .st{background:var(--bg);border:2px solid var(--red);border-radius:999px;padding:9px 16px;font-weight:700;line-height:1.25}
+.v-flow .st:first-child{background:var(--band);color:#fff;border-color:var(--band)}
+.v-flow .ar{color:var(--red);font-weight:800;font-size:20px}
+.v-stack{display:grid;gap:6px;justify-items:center}
+.v-stack div{width:100%;border-radius:12px;padding:12px 16px;color:#fff;text-align:center}
+.v-stack b{display:block;font-family:Archivo,sans-serif;font-size:18px}
+.v-stack span{font-size:15px;opacity:.95}
+.v-cmp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.v-cmp>div{border-radius:14px;padding:16px;border:2px solid var(--line);background:var(--bg)}
+.v-cmp>div.g{border-color:var(--teal);background:var(--tealt)}
+.v-cmp h4{margin:0 0 8px;font-family:Archivo,sans-serif;font-size:18px}
+.v-cmp ul{margin:0;padding-left:20px}
+.v-cmp li{margin:4px 0}
+.v-ice{display:grid;gap:0}
+.v-ice .itop{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:14px 16px;width:72%;margin:0 auto}
+.v-ice .wl{height:10px;background:repeating-linear-gradient(90deg,var(--teal) 0 14px,transparent 14px 22px);border-radius:4px}
+.v-ice .ibot{background:var(--teal);color:#fff;border-radius:0 0 18px 18px;padding:18px 20px}
+.v-ice h4{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:18px}
+.v-ice ul{margin:0;padding-left:20px}
+.v-can{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.v-can>div{border-radius:14px;padding:14px;background:var(--bg);border:2px solid var(--line)}
+.v-can>div.m{margin-top:46px;background:var(--goldt);border-color:var(--gold)}
+.v-can>div.r{border-color:var(--teal);background:var(--tealt)}
+.v-can h4{margin:0 0 6px;font-family:Archivo,sans-serif;font-size:17px}
+.v-can ul{margin:0;padding-left:18px;font-size:15px}
+@media(max-width:600px){.v-can{grid-template-columns:minmax(0,1fr)}.v-can>div.m{margin-top:0}}
+.v-tree{display:grid;justify-items:center;gap:0}
+.v-tree .crown{background:color-mix(in srgb,var(--red) 14%,var(--bg));border:2px solid var(--red);border-radius:50% 50% 44% 44%/62% 62% 38% 38%;padding:30px 7% 34px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:min(100%,560px)}
+.v-tree .crown span{background:var(--red);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px}
+.v-tree .trunk{background:#6b3a22;color:#fff;font-family:Archivo,sans-serif;font-weight:800;font-size:20px;padding:22px 18px;width:120px;text-align:center}
+.v-tree .roots{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;border-top:6px solid #6b3a22;padding-top:12px;width:min(100%,420px)}
+.v-tree .roots span{border:2px solid #6b3a22;border-radius:10px;padding:6px 12px;font-weight:700;background:var(--bg)}
+.v-tree .axe{margin-top:14px;background:var(--teal);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;text-align:center}
+.v-tree .lb{font-size:14px;color:var(--mute);margin:6px 0}
+.v-spec{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px}
+.v-spec .bar{border-radius:14px;background:linear-gradient(var(--teal),var(--gold),var(--red))}
+.v-spec>div:last-child{display:grid;gap:10px;align-content:space-between}
+.v-spec h4{margin:0 0 4px;font-family:Archivo,sans-serif;font-size:18px}
+.v-spec ul{margin:0;padding-left:20px}
+.v-lad{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.v-lad li{counter-increment:s;display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;line-height:1.35}
+.v-lad li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font-weight:800;font-family:Archivo,sans-serif}
+@media(min-width:700px){.v-lad li{margin-left:calc(var(--i)*14px)}}
+.v-bars{display:grid;gap:10px}
+.v-bars .br{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:10px;align-items:center}
+.v-bars .tr{height:22px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.v-bars .tr i{display:block;height:100%;background:var(--red)}
+.v-bars .br b{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.v-bars .br{grid-template-columns:minmax(0,1fr) auto}.v-bars .tr{grid-column:1/-1;order:3}}
+.v-rate{display:grid;gap:12px}
+.v-rate label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.v-rate input{grid-column:1/-1;width:100%;accent-color:var(--red);height:28px}
+.v-rate output{font-family:Archivo,sans-serif;font-weight:800;font-size:20px;color:var(--red);min-width:2ch;text-align:right}
+.v-rate .avg{font-weight:700}
+.v-trk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.v-trk[data-days="70"]{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.v-trk[data-days="70"] label{font-size:13px;border-radius:8px}
+@media(max-width:600px){.v-trk[data-days="70"]{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.v-trk label{aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--line);border-radius:10px;font-weight:700;cursor:pointer;background:var(--bg)}
+.v-trk input{position:absolute;opacity:0;pointer-events:none}
+.v-trk label:has(input:checked){background:var(--gold);border-color:var(--gold);color:#1c1c1c}
+.v-trk label:has(input:focus-visible){outline:3px solid var(--teal)}
+.v-tq{display:grid;gap:14px}
+.v-tq .qq{display:grid;gap:8px}
+.v-tq .qh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.v-tq .qh b{flex:1}
+.v-tq .btn{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v-ms{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.v-ms label{display:flex;gap:8px;align-items:center}
+.v-ms label span{flex:none;width:28px;text-align:right;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.v-fun{display:grid;gap:6px;justify-items:center}
+.v-fun div{color:#fff;border-radius:10px;padding:10px;text-align:center}
+.v-fun b{display:block;font-family:Archivo,sans-serif;font-size:18px}
+.v-nest{max-width:520px;margin:0 auto}
+.v-nest .nb{border-radius:20px;padding:40px clamp(10px,3vw,22px) clamp(10px,3vw,22px);position:relative}
+.v-nest .nb>span{position:absolute;top:10px;left:0;right:0;text-align:center;font-family:Archivo,sans-serif;font-weight:700;font-size:16px}
+.v-nest .core{padding:22px;text-align:center;font-family:Archivo,sans-serif;font-weight:800;font-size:20px}
+.v-nest .core small{display:block;font-family:"Source Sans 3",sans-serif;font-weight:600;font-size:14px;opacity:.85}
+.homepic{display:grid;gap:18px}
+@media(min-width:1100px){.homepic{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:stretch}}
+.mapcard{background:var(--bg);color:var(--ink);border-radius:18px;padding:16px}
+.fig{position:relative;min-height:360px;overflow:hidden}
+@media(max-width:600px){.fig{min-height:430px}}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Archivo,sans-serif;font-weight:800;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:15px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(9em,1fr))}
+@media(min-width:1100px){.side .stats{grid-template-columns:minmax(0,1fr)}.side .stat{display:flex;align-items:baseline;gap:12px}}
+.stat{background:rgb(255 255 255/.12);border-radius:14px;padding:14px}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:clamp(28px,4vw,40px);line-height:1}
+.stat span{font-size:15px}
+.side{display:grid;gap:14px;align-content:start}
+.loop{margin:0;padding-left:22px}
+.loop li{margin:6px 0}
+.parts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.part{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel)}
+.part h3{display:flex;gap:10px;align-items:center}
+.part h3 i{width:16px;height:16px;border-radius:50%;flex:none}
+.part ol{margin:8px 0 0;padding-left:22px}
+.part li{margin:4px 0}
+.part a{color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:15px;color:var(--mute)}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
+.dgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.tag{font-size:14px;color:var(--mute);white-space:nowrap}
+.due{color:var(--red);font-weight:700}
+.srcs li{margin:6px 0}
+.small{font-size:15px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.fig circle.st{transition:r .2s}.card{transition:background .2s}}
+
+.hook.alt{background:var(--goldt)}
+.hook.alt span{color:var(--red)}
+.v-rcpt{max-width:520px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:6px 6px 0 0;padding:22px 24px 34px;display:grid;gap:14px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),95% 100%,90% calc(100% - 14px),85% 100%,80% calc(100% - 14px),75% 100%,70% calc(100% - 14px),65% 100%,60% calc(100% - 14px),55% 100%,50% calc(100% - 14px),45% 100%,40% calc(100% - 14px),35% 100%,30% calc(100% - 14px),25% 100%,20% calc(100% - 14px),15% 100%,10% calc(100% - 14px),5% 100%,0 calc(100% - 14px))}
+.v-rcpt .rh{text-align:center;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--band)}
+.v-rcpt .ri{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding-bottom:12px;border-bottom:2px dotted var(--line)}
+.v-rcpt .rl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);padding-top:3px}
+.v-rcpt .ri b{font-family:Archivo,sans-serif;font-size:18px}
+.v-rcpt .rt{display:flex;justify-content:space-between;gap:12px;border-top:2px dashed var(--band);padding-top:12px;font-family:Archivo,sans-serif;font-weight:800;color:var(--band)}
+.v-swap{display:grid;gap:10px}
+.v-swap .sw{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr);gap:4px 12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.v-swap s{color:var(--mute);font-weight:600;text-decoration-thickness:2px}
+.v-swap .ar{color:var(--red);font-weight:800;font-size:20px}
+.v-swap b{font-family:Archivo,sans-serif;font-size:17px;color:var(--teal)}
+.v-swap .wy{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.v-meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.v-meter .mz{padding:14px 16px;color:#1c1c1c;display:grid;gap:4px;align-content:start}
+.v-meter .mz b{font-family:Archivo,sans-serif;font-size:19px}
+.v-meter .mz span{font-size:15px;line-height:1.35}
+.v-meter .z0{background:#7A4A1E;color:#fff;border-radius:14px 0 0 14px}
+.v-meter .z1{background:#D9A441}
+.v-meter .z2{background:#B9D8B4;border-radius:0 14px 14px 0}
+@media(max-width:600px){.v-meter{grid-template-columns:minmax(0,1fr)}.v-meter .z0{border-radius:14px 14px 0 0}.v-meter .z2{border-radius:0 0 14px 14px}}
+.v-tal th,.v-tal td{text-align:center;padding:6px}
+.v-tal th[scope=row]{text-align:left;color:var(--ink);font-weight:700}
+.v-tal .tb{min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.foot{padding:22px max(4vw,16px) 36px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.foot p{margin:0 0 4px;max-width:90ch}
+.btn.p,.v-ice .ibot,.v-tree .axe{color:light-dark(#fff,#0c1616)}
+.v-trk[data-days="70"]{max-width:640px}
+.feature{background:var(--goldt);border:2px solid var(--gold)}
+.v-cards .vc span{color:var(--ink);font-size:16px}
+.wr{display:grid;gap:8px}
+.wr label{display:flex;gap:10px;align-items:center}
+.wr label span{flex:none;width:28px;text-align:right;font-weight:800;font-family:Archivo,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
+.wr input{flex:1;min-width:0;font-size:17px;min-height:44px}
+details.panel summary{cursor:pointer;min-height:28px}
+.v-trk[data-days="30"]{max-width:560px}
+.wrwhy>.panel:last-child:nth-child(odd){grid-column:1/-1}
+
+.word{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px)}
+.word h2{color:var(--teal)}
+.verses{display:grid;gap:12px;margin:12px 0}
+.vs{margin:0;padding:14px 18px;border-left:0;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.vs p{margin:0 0 6px;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:18px;line-height:1.55}
+.vs cite{font-style:normal;font-weight:700;font-size:15px;color:var(--red)}
+.pray{background:var(--tealt);border-radius:14px;padding:12px 16px;font-weight:600}
+.pray span{display:block;font-size:13px;font-weight:700;color:var(--teal);margin-bottom:2px}
+.hv{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:18px;max-width:60ch;margin:4px 0 18px;opacity:.95}
+.hv cite{font-style:normal;font-family:"Source Sans 3",sans-serif;font-weight:700;font-size:15px;margin-left:6px}
+.truths li{margin:8px 0}
+
+body.out .rail,body.out .top button{display:none}
+body.out .app{grid-template-columns:minmax(0,1fr)}
+.acct{display:grid;gap:2px;margin:10px 0 6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px}
+.acct span:first-child{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.syncst{color:var(--mute);font-size:13px}.syncst.bad,.err{color:light-dark(#a3261a,#ff9a8a)}
+.err{font-weight:700;min-height:1.2em;margin:8px 0}
+.lnk{justify-self:start;background:none;border:0;padding:4px 0;color:var(--red);font-weight:700;text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;min-height:32px}
+.authf input{width:100%;font-size:17px;min-height:46px}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.ck input{width:22px;height:22px;flex:none;margin-top:2px}
+.stat.dk{background:var(--band);color:#fff}
+.mini{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:4px;max-width:140px}.mini i{display:block;height:100%;background:var(--gold)}
+table.coach td{vertical-align:middle}
+
+</style></head><body class="out">
+<div class="app"><aside class="rail" id="rail" aria-label="Modules"></aside>
+<div><header class="top"><b>Seed to Harvest</b><button data-act="menu" aria-label="Open the module list">Modules</button></header>
+<main id="main"><div class="band"><h1>Seed to Harvest Workbook</h1><p>Loading your workbook…</p></div></main>
+<footer class="foot"><p><b>Seed to Harvest Workbook</b> · The Reprogrammed Life, faith edition · A workbook by Julius Fellows, MS, LPC · @Therapyisgood</p><p>Educational, not therapy or a diagnosis. Coaching is not therapy. In crisis? Call or text 988 (US).</p></footer></div></div>
+<div class="drawer" id="drawer"><div class="railin" id="drawerin"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+const MODS=[];function M(o){MODS.push(o)}
+M({
+n:1, part:1, title:"Your Results Are Receipts", time:"About 15 minutes",
+big:"Your daily results are receipts. They show what your habits have been paying for.",
+context:"This is where the whole workbook starts. Before you change anything, you learn to read what your life is already telling you. A receipt isn't a judgment. It's a record. Once you can read it, you can change what shows up on the next one.",
+points:[
+["A receipt is a record, not a verdict","A store receipt doesn't say you're a bad shopper. It shows what you bought. Your results work the same way. The late bills, the full inbox and the tense dinners are records of what you've been doing on repeat."],
+["Repeats build most results, not big moments","We tend to blame one big decision. But most of life is built from small actions done every day: what you do when you wake up, when you're tired, when you're stressed, when no one is watching."],
+["Not every result is a receipt","What someone did to you, a diagnosis, a layoff or a loss is not your receipt. This workbook is about the daily results you help produce. Owning those never means owning harm someone else caused."],
+["Reading the receipt beats trying harder","Trying harder at the same habit gets you the same result, just faster and more tired. Reading the receipt shows you which habit to change, so your effort goes to the right place."],
+["The four moves of The Reprogrammed Life","Every module in this workbook belongs to one of four moves. Learn them in order. Later you'll run all four in a few minutes.",["1. Realize: read the receipt.","2. Recognize: catch the old code.","3. Remove: settle the body, then rewrite the story.","4. Replace: rehearse the hard moment, then rerun it in your life."]],
+["How long change really takes","Most new habits take about ten weeks to feel automatic, not 21 days. This workbook is built as a ten-week runway, so a slow start is part of the plan, not a sign of failure."]
+],
+stories:[["Composite example: the overflowing inbox","Marcus, a sales manager, kept saying he was “bad with email.” His receipt told him something more useful. Every morning he opened email first and answered whatever was loudest. The result wasn't a personality flaw. It was a habit with a time and a place, and he could change both."]],
+visuals:[
+{t:"receipt", title:"Read the receipt", items:[["Late bills","Mail stays unopened on the counter"],["The 9 PM scroll","The phone goes to bed with you"],["Tense Monday mornings","No plan made on Sunday"],["Always behind at work","Email answered before the real work"]], note:"Results on the left. The daily habit that paid for each one on the right."},
+{t:"flow", title:"The four moves", items:["Realize","Recognize","Remove","Replace","A life on the program you chose"]},
+{t:"rate", title:"Rate your receipts today (1 = rough, 10 = great)", items:["Money","Health and energy","Work","Relationships","Peace of mind","How I spend my time"], note:"You'll re-rate these in Module 12 and compare."}
+],
+hook:"Your results are receipts for your habits.",
+laws:[["Receipts","Your results are receipts for your habits."]],
+steps:["Pick one result you're tired of getting.","Write down the daily habit that paid for it: what you do, when, and where.","Rate the six areas above so you have a starting line.","Say the honest version out loud: “This is a receipt, not a verdict.”"],
+drill:"Each night, name one result from today and the habit behind it. It takes thirty seconds.",
+reflect:["Which result do you most want to change, and which daily habit pays for it?","Which part of your current receipt are you proud of?"],
+cards:[
+["What is a receipt in this workbook?","A daily result that shows what your habits have been paying for. It's a record, not a verdict."],
+["What builds most of your results?","Small actions repeated every day, more than single big decisions."],
+["Is everything that happens to you a receipt?","No. Harm someone else caused, a diagnosis or a loss is not your receipt. This is about the daily results you help produce."],
+["Why doesn't trying harder fix it?","Trying harder at the same habit gives the same result, faster and more tired. You need to change the habit."],
+["Name the four moves in order.","Realize, Recognize, Remove, Replace."],
+["What does Realize mean?","Read the receipt: link a result to the daily habit that paid for it."],
+["How long do most new habits take?","About ten weeks on average, not 21 days."],
+["What's the 30-second nightly drill?","Name one result from today and the habit behind it."]
+],
+quiz:[
+["A receipt in this workbook is best described as…",["A verdict on your character","A record of what your habits have been paying for","Proof that you failed","A list of other people's mistakes"],1,"A receipt is a record. It shows what you've been doing, so you can change it."],
+["Which of these is NOT your receipt?",["The 9 PM scroll","Being late most Mondays","Harm someone else did to you","A messy inbox from answering email first"],2,"What someone else did to you isn't yours to own. The workbook is about the daily results you help produce."],
+["What's the first move of The Reprogrammed Life?",["Replace","Remove","Realize","Recognize"],2,"Realize comes first: read the receipt before you change anything."],
+["Why is the workbook built as a ten-week runway?",["Because habits take exactly 70 days","Because a new habit usually needs about ten weeks before it runs on its own","Because 21 days is too short to finish reading","Because slips reset you to day one"],1,"Most habits take longer than 21 days. A ten-week runway makes a slow start normal."]
+]
+});
+
+M({
+n:2, part:1, title:"The Old Program", time:"About 15 minutes",
+big:"You're not lazy. You're running an old program.",
+context:"Most of your day runs on autopilot. That's not a flaw. It's how the brain saves energy. The catch is that autopilot keeps running the old code until you change it on purpose. This module shows you how the program works so you can stop fighting yourself.",
+points:[
+["Nearly half your day is autopilot","When researchers had people keep hourly diaries, nearly half of their daily actions were habits: done almost every day, in the same place, often while thinking about something else (Wood, Quinn & Kashy, 2002)."],
+["How a habit runs","A cue (a time, a place, a feeling or a person) starts a routine. The routine pays off with a reward, even a small one like relief or a break. Each time it pays, the loop gets stronger."],
+["Why willpower runs out","Willpower works for a moment. A program works all day. If the cue and the reward stay the same, the old routine wins as soon as you're tired, hungry or stressed."],
+["The stuck loop","Most stuck people run the same loop: try harder, slip once, call yourself lazy, try harder again. The loop isn't a character flaw. It's a program with no new code in it."],
+["Your program has four parts","",["Habits: what you do on repeat.","Self-talk: the running commentary in your head.","Inputs: what you feed your head (people, media, news).","Body state: how calm or alarmed you are when it happens."]],
+["Change the program, not the person","You don't need a new personality. You need new code: a new cue, a new routine or a new reward, practiced long enough to run on its own."]
+],
+stories:[["Composite example: the 3 PM snack","Keisha, a nurse leader, swore off the vending machine every Monday and was back by Wednesday. Her cue was the 3 PM slump after charting, and the reward was a ten-minute break. When she kept the break but swapped the routine for a walk to the courtyard with a bottle of water, the loop changed."]],
+visuals:[
+{t:"flow", title:"The stuck loop", items:["Try harder","Slip once","Call yourself lazy","Try harder again"], loop:true, note:"On repeat. The fix is new code, not more effort."},
+{t:"formula", title:"How a habit runs", items:[["Cue","A time, place, feeling or person"],"→",["Routine","What you do"],"→",["Reward","What it pays you"]]},
+{t:"cards", title:"The four parts of your program", items:[["","Habits","What you do on repeat"],["","Self-talk","What you tell yourself about it"],["","Inputs","What you feed your head"],["","Body state","How calm or alarmed you are"]]}
+],
+hook:"You're not lazy. You're running old code.",
+laws:[["The program","Trying harder at the old program gets you the old results, faster."]],
+steps:["Take your result from Module 1. Write down its cue, routine and reward.","Circle the part that's easiest to change first. It's usually the cue.","Catch the stuck loop once this week and say, “That's the program, not me.”","Choose one new routine that pays you the same reward."],
+drill:"When you catch yourself on autopilot, say quietly: “Cue, routine, reward.” Name all three.",
+reflect:["What reward does your old habit really pay you? Be honest.","Where in your week do you run the stuck loop?"],
+cards:[
+["About how much of daily behavior is habit?","Nearly half, in diary studies (Wood, Quinn & Kashy, 2002)."],
+["What are the three parts of a habit?","Cue, routine, reward."],
+["Give four kinds of cues.","A time, a place, a feeling, a person."],
+["Why does willpower lose to habits?","Willpower lasts a moment. When you're tired or stressed, the practiced routine wins."],
+["What is the stuck loop?","Try harder, slip once, call yourself lazy, try harder again."],
+["Name the four parts of your program.","Habits, self-talk, inputs and body state."],
+["What do you change instead of your personality?","The code: the cue, the routine or the reward."],
+["Which part of a habit is usually easiest to change first?","The cue."]
+],
+quiz:[
+["Why does the old habit win when you're tired?",["You don't care enough","Willpower fades, and the practiced routine runs on its own","Habits are stronger at night","You need a new personality"],1,"Willpower is short-lived. A practiced routine runs on autopilot."],
+["Keisha kept her break but changed what she did in it. What did she change?",["The cue","The reward","The routine","Her personality"],2,"She kept the cue (3 PM slump) and the reward (a break) and swapped the routine."],
+["Which is NOT one of the four parts of your program?",["Inputs","Body state","Luck","Self-talk"],2,"The four parts are habits, self-talk, inputs and body state."],
+["The stuck loop ends with…",["Trying harder again","Quitting forever","Asking for help","A new routine"],0,"It ends where it started, trying harder, which is why it repeats."]
+]
+});
+
+M({
+n:3, part:2, title:"Body First", time:"About 15 minutes",
+big:"Your body reads the old code before your brain does.",
+context:"The old program usually starts in the body: a tight jaw, held breath, a hot face, a hand reaching for the phone. If you catch it there, you win a few seconds of choice before the habit runs. This is the first part of Recognize.",
+points:[
+["The body is the early-warning system","When something feels threatening, your body's alarm speeds up your heart and breath and narrows your attention. It's built for danger, so it acts first and thinks later."],
+["Alarm shrinks your options","In alarm, people grab their most practiced response, which is usually the old habit. That's why you can “know better” and still do the same thing."],
+["Learn your signals","Everyone has a first signal. Find yours.",["Jaw, forehead or shoulders tighten","Breath gets short, or you hold it","Heat in the face or chest","Stomach drops or knots","Hands reach for something: the phone, food, a drink","You talk faster, or you go quiet"]],
+["Name it to slow it","Putting a feeling into words can turn down the brain's alarm a little (Lieberman and colleagues, UCLA, 2007). “I notice my chest is tight” is a small brake you can use anywhere."],
+["Notice, don't judge","The goal isn't to stop feeling things. It's to see the signal early. Curious works better than critical: “Huh, there's my jaw again.”"],
+["When to get more help","If your alarm goes off often, hits hard, or is tied to something painful from your past, talk with a licensed therapist. That's a therapy conversation. Coaching is not therapy."]
+],
+stories:[["Composite example: the meeting","Priya, a director, always got defensive when one board member asked questions. She started noticing that her shoulders rose about two seconds before she snapped. Those two seconds became her cue to breathe out and ask, “Can you say more?”"]],
+visuals:[
+{t:"iceberg", title:"What people see vs. what starts it", top:{h:"What people see",items:["Snapping at someone","The scroll, the snack, the drink","Putting it off again"]}, bottom:{h:"What starts it, below the surface",items:["Tight jaw, held breath","Heat in the chest","A quick story: “Here I go again”","An old cue: a time, a place or a person"]}},
+{t:"meter", title:"Your body's three states", items:[["Alarm","Fast heart, short breath, narrow focus. Old habits win here."],["Settling","Breath slowing, shoulders dropping. Choice comes back."],["Clear","Calm enough to think. New code can run."]]},
+{t:"worksheet", title:"My early-warning map", fields:["Where my body warns me first","The situations that set it off","What my hands reach for","The words I say inside when it starts"]}
+],
+hook:"Catch it in the body, and you win a few seconds of choice.",
+laws:[["Body first","Your body reads the old code before your brain does."]],
+steps:["Fill in your early-warning map.","Pick your first signal, the one that shows up earliest.","Three times today, stop and ask, “What's my body doing right now?”","When you notice a signal, name it out loud or in your head: “I notice ___.”"],
+drill:"Three body checks a day: morning, midday and evening. Name one signal each time.",
+reflect:["What's your body's first warning sign, and how many seconds does it give you?","Which situations set your alarm off most often?"],
+cards:[
+["What does the body's alarm do?","Speeds up heart and breath and narrows attention. It acts first and thinks later."],
+["Why do old habits win in alarm?","Alarm makes you grab your most practiced response."],
+["Name three common body signals.","Tight jaw or shoulders, short or held breath, heat in the face or chest (also a knotted stomach, reaching hands)."],
+["What is “name it to slow it”?","Putting a feeling into words can turn down the alarm a little."],
+["What's the attitude to bring to your signals?","Curious, not critical."],
+["What do you gain by catching it in the body?","A few seconds of choice before the habit runs."],
+["When is it time to see a licensed therapist?","When your alarm is frequent, intense, or tied to something painful from your past."],
+["What's the daily drill?","Three body checks a day, naming one signal each time."]
+],
+quiz:[
+["Why can you “know better” and still do the same thing?",["You don't really know better","In alarm, you grab your most practiced response","Your brain is broken","Habits only run at night"],1,"Alarm narrows your options, so the practiced habit wins."],
+["Which is a body signal, not a thought?",["“Here I go again”","A tight jaw","“They don't respect me”","“I'll never change”"],1,"A tight jaw is a body signal. The others are stories."],
+["Saying “I notice my chest is tight” is an example of…",["Venting","Naming it to slow it","Blaming","Daydreaming"],1,"Putting a feeling into words can turn down the alarm a little."],
+["Priya used her rising shoulders as…",["A reason to leave","A cue to breathe out and ask a question","Proof the board member was wrong","A sign to stop going to meetings"],1,"Her early signal became the cue for a new move."]
+]
+});
+
+M({
+n:4, part:2, title:"The Old Words", time:"About 15 minutes",
+big:"Some words are old code. Change the word, and you change your next move.",
+context:"Words like can't, have to, try, wish and yes-but sound harmless. But they tell your brain the choice isn't yours. Swapping them is one of the fastest ways to catch the old program while it's running.",
+points:[
+["Words set direction","What you say about a task shapes how you approach it. “I have to” feels like a weight. “I choose to” feels like a decision, even when the task is exactly the same."],
+["The five old-code words","",["Can't: often means won't, or not yet.","Have to: hides the choice you're actually making.","Try: leaves room to not do it.","Wish: keeps the goal in daydream form.","Yes, but: shuts down a new idea before it gets a chance."]],
+["Swaps that put you back in charge","Can't becomes won't, or not yet. Have to becomes choose to, or get to. Try becomes will, with a time. Wish becomes want, plus a first step. Yes, but becomes yes, and."],
+["Be honest, not fake","A swap only works if it's true. If you really can't this month (no money, no time), say what you can do: “I can't this month. I will in March.”"],
+["Catch it out loud first","Most people don't hear their own old words. A three-day tally makes them visible, and seeing the number is often enough to start changing it."],
+["You borrow other people's words","If the people around you live in can't and yes-but, you'll pick it up like an accent. Notice whose words you're borrowing."]
+],
+stories:[["Composite example: the team meeting","A department head counted the “yes, buts” in her weekly meeting: 14 in one hour, 6 of them hers. She asked the team to swap in “yes, and” for one month. People started finishing their ideas, and two of them became projects."]],
+visuals:[
+{t:"swap", title:"Old code → new code", items:[["I can't","I won't, or not yet","Shows the real choice"],["I have to","I choose to, or I get to","Puts you back in charge"],["I'll try","I will, by Friday","Adds a promise and a time"],["I wish","I want, and my first step is…","Turns a daydream into a plan"],["Yes, but…","Yes, and…","Keeps the idea alive"]]},
+{t:"tally", title:"Three-day tally: tap + each time you hear yourself say one", words:["Can't","Have to","Try","Wish","Yes, but"], days:3},
+{t:"worksheet", title:"My swaps", fields:["The old word I say most","The situation where I say it","My honest swap","Whose words I might be borrowing"]}
+],
+hook:"Can't, have to, try, wish, yes-but: five words, one old program.",
+laws:[["Old words","Change the word, and you change the next move."]],
+steps:["Run the three-day tally above.","Pick the word you used most.","Write your honest swap for it.","Use the swap out loud at least once a day this week."],
+drill:"Each time you catch an old word, say the swap right away, even mid-sentence.",
+reflect:["Which old word shows up most, and what is it protecting you from?","What changes when you say “I choose to” about something you dread?"],
+cards:[
+["Name the five old-code words.","Can't, have to, try, wish, yes-but."],
+["What does “have to” hide?","The choice you're actually making."],
+["What's the swap for “try”?","“I will,” with a time."],
+["What's the swap for “wish”?","“I want, and my first step is…”"],
+["What's the swap for “yes, but”?","“Yes, and.”"],
+["What if you truly can't?","Say what you can do and when: “I can't this month. I will in March.”"],
+["Why run a three-day tally?","Most people don't hear their own old words until they count them."],
+["Where else do old words come from?","The people around you. You pick them up like an accent."]
+],
+quiz:[
+["“I'll try to call her” becomes…",["“I can't call her”","“I'll call her by 5 PM today”","“I wish I could call her”","“Yes, but she's busy”"],1,"Try becomes will, with a time."],
+["Why do old words matter?",["They're rude","They tell your brain the choice isn't yours","They're grammatically wrong","They make meetings longer"],1,"They hide the choice, which keeps the old program running."],
+["What makes a swap work?",["It sounds positive","It's true","It's said loudly","It's written in red"],1,"A swap only works if it's honest."],
+["The department head's “yes, and” month led to…",["Longer meetings","People finishing their ideas","More arguments","Fewer meetings"],1,"When ideas weren't shut down, people finished them, and some became projects."]
+]
+});
+
+M({
+n:5, part:2, title:"Your Inputs", time:"About 15 minutes",
+big:"What you feed your head writes the program.",
+context:"Your mind runs on what you put into it: the people you spend time with, what you watch and scroll, the news, and the voice in your own head. Clean up the inputs, and the program has better material to run on.",
+points:[
+["Inputs are code","Messages you take in over and over become the way you see things. A steady diet of outrage, comparison or “nothing works” makes those thoughts feel true."],
+["Four input channels","",["People: your closest few, and the way they see the world.","Media: feeds, shows, podcasts, news.","Places: your home, desk and car, and what they cue you to do.","Self-talk: the commentary you run all day."]],
+["People are contagious","Habits and moods spread through social circles. Large studies of friends and families found that happiness, weight gain and quitting smoking all tended to spread from person to person (Christakis & Fowler)."],
+["Protect the first 30 minutes","What you take in first sets the tone for the day. Swap the first scroll for something you chose: a plan for the day, a short read, a walk, a prayer, or quiet."],
+["Subtract before you add","You don't need a big new routine. Remove one input that drains you before you add one that builds you."],
+["Choose your room","Spend more time near people who are where you want to be, and who talk to you the way you want to talk to yourself."]
+],
+stories:[["Composite example: the news habit","Tom, a small-business owner, kept cable news on all day “for background.” He felt tense by noon and blamed his customers. He moved news to one 15-minute window after lunch and put music on instead. His afternoons got calmer, and he stopped dreading the phone."]],
+visuals:[
+{t:"compare", title:"An input audit", left:{h:"Drains the program",items:["Scrolling first thing in the morning","News on all day in the background","The friend who only complains","Comparing yourself on social media"]}, right:{h:"Builds the program",items:["A planned first 30 minutes","News once a day, on purpose","A friend who asks “what's next?”","Following people who teach, not just show off"]}},
+{t:"stack", title:"Where your inputs come from, closest first", items:[["Self-talk","You hear it all day"],["Your closest people","The few you talk to most"],["Your places","Home, desk, car"],["Your media","Feeds, shows, news"]]},
+{t:"worksheet", title:"My input swap", fields:["One input I'll remove this week","What I'll put in its place","My first 30 minutes, written out","One person I'll spend more time with"]}
+],
+hook:"Garbage in, garbage lived. Choose what goes in.",
+laws:[["Inputs","What you feed your head writes the program."]],
+steps:["Do the input audit: list two drains and two builders.","Remove one drain this week.","Write out your first 30 minutes and do it tomorrow.","Text or call one person who builds you up."],
+drill:"Before you open any app, ask: “Is this an input I chose?”",
+reflect:["Which input leaves you feeling worst, and when do you take it in?","Who talks to you the way you want to talk to yourself?"],
+cards:[
+["Why are inputs called code?","Messages you take in over and over shape how you see things."],
+["Name the four input channels.","People, media, places, self-talk."],
+["What spreads through social circles?","Moods and habits, including happiness and quitting smoking (Christakis & Fowler)."],
+["Why protect the first 30 minutes?","What you take in first sets the tone for the day."],
+["Subtract or add first?","Subtract one drain before you add a builder."],
+["What does “choose your room” mean?","Spend more time near people who are where you want to be."],
+["What did Tom change?","He moved the news to one 15-minute window and played music instead."],
+["What's the daily drill?","Before opening an app, ask, “Is this an input I chose?”"]
+],
+quiz:[
+["Which is an input channel?",["Your shoe size","Your self-talk","Your birthday","Your height"],1,"Self-talk is one of the four channels: people, media, places and self-talk."],
+["What's the best first step for cleaning up inputs?",["Add a two-hour morning routine","Remove one draining input","Delete every app","Stop talking to everyone"],1,"Subtract one drain before you add a builder."],
+["Why do the first 30 minutes matter?",["You're most tired then","They set the tone for the day","Apps work better in the morning","They don't"],1,"Your opening input sets the mood for hours."],
+["“People are contagious” means…",["You can catch a cold","Moods and habits spread through social circles","Avoid everyone","Only family matters"],1,"Research on social networks shows moods and habits spread from person to person."]
+]
+});
+
+M({
+n:6, part:3, title:"Settle the Body", time:"About 20 minutes",
+big:"Settle the body. Then rewrite the story.",
+context:"You can't think your way out of alarm. First you calm the body enough to think, then you change the story. Most advice skips the first step, which is why positive thinking falls flat when you're upset. This module starts Remove.",
+points:[
+["Order matters","When the alarm is on, the thinking part of your brain gets outvoted. Calming the body first gives your judgment its seat back."],
+["The longer out-breath","Slow breathing with a longer out-breath helps calm the body. In a Stanford study, five minutes a day of breathing with long exhales improved mood and lowered breathing rate over a month (Balban and colleagues, 2023)."],
+["The three-breath reset","",["Breathe in through your nose for about 4 counts.","Breathe out slowly for about 6 to 8 counts.","Do it three times, and drop your shoulders on each out-breath.","Then name one thing you can see and one next move."]],
+["Other fast settlers","Feel your feet on the floor. Hold something cold. Walk for two minutes. Look at something far away. Name five things you can see."],
+["Venting isn't release","Hitting a pillow or yelling to “get it out” tends to keep anger going, not drain it (Bushman, 2002). Settle first, then talk it through."],
+["Then rewrite the story","Once you're calmer, ask: “What else could this mean? What would I tell a friend? What's my next move?” Changing how you read a situation changes how you feel about it."],
+["When it won't settle","If you can't come down after a few minutes, or panic happens often, talk with a doctor or a licensed therapist."]
+],
+stories:[["Composite example: the text from the ex","Jasmine got a curt text from her co-parent and started typing a long reply. She stopped, did three slow breaths with her feet on the floor, and reread the text. It was about pickup time, not about her. She sent one line: “4:30 works.”"]],
+visuals:[
+{t:"flow", title:"The reset, in order", items:["Alarm","Three slow breaths, out longer than in","Feet on the floor","Name one thing you see","Rewrite the story","One next move"]},
+{t:"compare", title:"Rewrite the story", left:{h:"Old story (in alarm)",items:["“They don't respect me.”","“I always mess this up.”","“Here I go again.”"]}, right:{h:"New story (after settling)",items:["“They're rushed. I'll ask for five minutes.”","“I slipped once. What's my next move?”","“This is the old code. I can choose.”"]}},
+{t:"timedq", title:"Practice: the three-minute reset", items:[["Do three slow breaths, out longer than in. Then write what your body feels like now.",60],["Write the old story in one sentence.",60],["Write a truer story and one next move.",60]]}
+],
+hook:"You can't rewrite a story while your body's on fire.",
+laws:[["Settle first","Settle the body. Then rewrite the story."]],
+steps:["Do the three-breath reset twice today, once when you're calm, so it's ready when you're not.","Pick one story you've been telling and rewrite it after settling.","Before your next hard conversation, do the reset first.","Notice one time you wanted to vent, and settle instead."],
+drill:"Three slow breaths, out longer than in, every time you pick up your phone in a tense moment.",
+reflect:["What story do you tell most when you're upset?","What happens differently when you settle before you speak?"],
+cards:[
+["What comes first: settling or rewriting?","Settling. You can't think your way out of alarm."],
+["What's the three-breath reset?","In about 4 counts, out about 6 to 8 counts, three times, shoulders dropping."],
+["Why a longer out-breath?","Slow breathing with long exhales helps calm the body."],
+["Name three fast settlers besides breathing.","Feet on the floor, something cold in your hand, a two-minute walk (also: look far away, name five things you see)."],
+["Does venting release anger?","No. Venting tends to keep anger going (Bushman, 2002)."],
+["Three questions to rewrite a story?","What else could this mean? What would I tell a friend? What's my next move?"],
+["When should you get more help?","When you can't settle after a few minutes, or panic happens often."],
+["Why practice the reset when you're calm?","So it's ready when you're not."]
+],
+quiz:[
+["Why does positive thinking often fail when you're upset?",["It's too hard to spell","The body's alarm outvotes your thinking until you settle","Positive thoughts are always false","It only works in the morning"],1,"Settle the body first, then the new story has a chance."],
+["In the three-breath reset, the out-breath should be…",["Shorter than the in-breath","Held for 30 seconds","Longer than the in-breath","Through clenched teeth"],2,"A longer out-breath helps calm the body."],
+["What does research say about venting by hitting a pillow?",["It drains anger","It tends to keep anger going","It ends stress for good","It has no effect at all"],1,"Venting tends to keep anger going. Settle, then talk it through."],
+["What did Jasmine do before replying?",["Called a friend","Three slow breaths with her feet on the floor","Deleted the text","Wrote a long reply"],1,"She settled her body first, then reread the text and answered in one line."]
+]
+});
+
+M({
+n:7, part:3, title:"Own the Next Move", time:"About 15 minutes",
+big:"I'm responsible for my response, not to blame for what happened.",
+context:"Taking responsibility is the switch that gives you control back. But responsibility isn't blame. You can own your next move without owning harm someone else did to you. This module separates the two so you can act without shame.",
+points:[
+["Responsibility looks forward","Blame looks back and asks, “Whose fault is this?” Responsibility looks forward and asks, “What's my move now?”"],
+["Why blaming others keeps you stuck","Blame hands the steering wheel to someone else. If they caused it, only they can fix it, and you're left waiting."],
+["Why blaming yourself keeps you stuck too","Self-blame feels like responsibility, but it works like a brake. Shame says “I am bad.” Responsibility says “I can do something.”"],
+["The switch sentence","When you feel the pull to blame someone, or to beat yourself up, settle your body and say: “I'm responsible for my response, not to blame for what happened.” Then ask, “What's my next move?”"],
+["Sort it into three circles","",["Mine: my words, my actions, my effort, my boundaries, who I ask for help.","Influence: other people's choices, my team, my family's mood.","Not mine: the past, the weather, the economy, what someone already did."]],
+["Accountable, not worthless","Owning your move means no story that makes it someone else's job. It also means no story that makes you worthless. Both stories stop the next move."]
+],
+stories:[["Composite example: the missed deadline","Luis's project slipped because a vendor was late. For a week he blamed the vendor, then himself. When he sorted it into the three circles, he saw what was his: he hadn't asked for a backup quote. He set that up for the next project and sent the client a clear new date."]],
+visuals:[
+{t:"canyon", title:"Blame, shame and responsibility", left:{h:"Blame",items:["“It's their fault.”","Waits for them to fix it","Feels powerless"]}, mid:{h:"Shame",items:["“I'm the problem.”","Freezes or hides","Feels worthless"]}, right:{h:"Responsibility",items:["“What's my move?”","Acts on what's in reach","Feels in charge"]}},
+{t:"rings", title:"Three circles: start in the middle", items:["Mine: my words and actions","Influence: other people, my team","Not mine: the past, what's done"], core:"start here", note:"Spend your energy on the middle circle first, then on influence. Let the outer circle go."},
+{t:"worksheet", title:"The switch", fields:["The situation that keeps pulling me to blame (others or me)","What happened that isn't mine to own","What is mine to own: my response","My next move, with a time"]}
+],
+hook:"Own the next move. Not the harm.",
+laws:[["The switch","I'm responsible for my response, not to blame for what happened."]],
+steps:["Pick one situation where you've been blaming someone, or yourself.","Fill in the switch worksheet.","Say the switch sentence out loud once today.","Take your next move within 24 hours."],
+drill:"When you hear yourself say “It's their fault” or “I'm so stupid,” say the switch sentence and name one next move.",
+reflect:["Where do you tend to land: blame, shame or responsibility?","What's one thing in the “mine” circle you've been avoiding?"],
+cards:[
+["What's the switch sentence?","“I'm responsible for my response, not to blame for what happened.”"],
+["How does blame look at a problem?","Backward: “Whose fault is this?”"],
+["How does responsibility look at a problem?","Forward: “What's my move now?”"],
+["How is shame different from responsibility?","Shame says “I am bad.” Responsibility says “I can do something.”"],
+["Name the three circles.","Mine, influence, not mine."],
+["Give two things in the “mine” circle.","My words and my actions (also effort, boundaries, who I ask for help)."],
+["Why does blaming others keep you stuck?","It hands the steering wheel to someone else."],
+["What did Luis find that was his?","He hadn't asked for a backup quote."]
+],
+quiz:[
+["Responsibility, in this workbook, means…",["Accepting blame for everything","Owning your next move, not the harm done to you","Never asking for help","Fixing other people"],1,"You own your response. You don't own harm someone else caused."],
+["Which belongs in the “not mine” circle?",["My next email","My boundaries","What someone already did","Who I ask for help"],2,"The past, including what someone already did, isn't yours to control."],
+["Self-blame mostly works like…",["A brake","A motor","A map","A reward"],0,"Shame freezes the next move."],
+["After saying the switch sentence, you ask…",["“Whose fault is it?”","“What's my next move?”","“Why me?”","“How bad is this?”"],1,"The switch always ends with a next move."]
+]
+});
+
+M({
+n:8, part:3, title:"Drop the Grudge", time:"About 20 minutes",
+big:"A grudge is a bill you keep paying. Letting it go is for you.",
+context:"Most people have one grudge that keeps them spinning: replaying the conversation, rehearsing what they should have said. Letting it go doesn't mean it was okay, and it never means going back to someone who isn't safe. It means you stop paying for it every day.",
+points:[
+["What forgiveness is","Forgiveness is a decision to stop letting a past hurt run your present. It's something you do inside yourself. The other person doesn't have to know."],
+["What forgiveness is not","",["It's not saying it was okay.","It's not forgetting.","It's not trusting them again.","It's not reconnecting or contacting them.","It's not giving up justice, boundaries or safety."]],
+["Why it helps you","Holding on keeps your body in alarm every time you replay it. Forgiveness programs such as Everett Worthington's REACH model have been linked with less anger and less stress."],
+["Replaying keeps the bill open","Telling the story five times a day keeps it fresh. Each retelling is another payment."],
+["The unsent letter","Write everything you want to say. Then write, “I'm done paying for this.” Don't send it. Keep it, shred it or burn it. That's your choice."],
+["Forgiving yourself","The hardest grudge is often against yourself. Own what's yours (Module 7), make amends where it's safe and right, and stop the daily payments."],
+["Safety comes first","If someone is still hurting you, safety comes first, not forgiveness. Talk with a licensed therapist or an advocate. In crisis? Call or text 988 (US)."]
+],
+stories:[["Composite example: the old business partner","Andre's former partner left owing him money. Three years later he still told the story at every dinner. He wrote the unsent letter and set a rule: no retelling for 30 days. He slept better and stopped checking the partner's social media. He still went after the debt through a lawyer. Letting go of the grudge didn't mean giving up his rights."]],
+visuals:[
+{t:"compare", title:"Forgiveness is not, and is", left:{h:"It is not",items:["Saying it was okay","Forgetting","Trusting them again","Contacting them","Giving up safety or justice"]}, right:{h:"It is",items:["A decision you make inside","Ending the daily payments","Taking your attention back","Something you do for you"]}},
+{t:"ladder", title:"The unsent letter, step by step", items:["Settle your body first","Write what happened, in plain words","Write how it affected you","Write what you wish had happened","Write: “I'm done paying for this.”","Keep it, shred it or burn it. Don't send it."]},
+{t:"worksheet", title:"My one grudge", fields:["Who or what I keep paying for","What it costs me each week (sleep, mood, time)","What letting go would NOT mean for me","What I'll do instead when the replay starts"]}
+],
+hook:"A grudge is a bill you keep paying.",
+laws:[["The grudge","Letting go is for you. It never means going back to someone who isn't safe."]],
+steps:["Name the one grudge that costs you most.","Fill in “My one grudge.”","Write the unsent letter. Don't send it.","Try a 30-day no-retelling rule."],
+drill:"When the replay starts, say “I'm done paying for this,” and do the three-breath reset.",
+reflect:["What does your grudge cost you each week?","What would letting go NOT mean for you?"],
+cards:[
+["What is forgiveness, in this workbook?","A decision to stop letting a past hurt run your present."],
+["Does forgiveness mean contacting the person?","No. Contact is never required."],
+["Does forgiveness mean it was okay?","No. It's not approval, forgetting or trust."],
+["Why does a grudge cost you?","Each replay puts your body back in alarm."],
+["What's the unsent letter's last line?","“I'm done paying for this.”"],
+["What comes before forgiveness if someone is still hurting you?","Safety. Talk with a therapist or advocate. In crisis, call or text 988 (US)."],
+["What's the 30-day rule?","No retelling of the story for 30 days."],
+["What did Andre keep doing after letting go?","He still pursued the debt through a lawyer."]
+],
+quiz:[
+["Letting go of a grudge means…",["Saying it was okay","Contacting the person","Stopping the daily payments of replaying it","Forgetting it happened"],2,"Forgiveness is for you. It ends the daily cost, not your boundaries."],
+["What should you do with the unsent letter?",["Mail it","Post it online","Keep it, shred it or burn it","Read it to them"],2,"It's unsent on purpose. It's for you."],
+["If someone is still hurting you, what comes first?",["Forgiveness","Safety","An apology","A confrontation"],1,"Safety comes first. A therapist or advocate can help, and 988 is there in a crisis."],
+["Why does replaying the story matter?",["It helps you forget","Each retelling keeps the bill open","It makes the other person sorry","It doesn't matter"],1,"Each retelling is another payment."]
+]
+});
+
+M({
+n:9, part:4, title:"Bridge Statements", time:"About 15 minutes",
+big:"Write big wants every day, and build a bridge you can stand on today.",
+context:"Your 30-day daily write sets the target in the present tense. A bridge statement gives you a step you can stand on right now, so a big want never turns into an argument with yourself. This module starts Replace.",
+points:[
+["Big wants and bridges work together","Keep writing your 10 present-tense wants every day. The daily write points you at the target. The bridge is the step you take toward it today."],
+["When a big statement feels like a lie","In one study, people with low self-esteem who repeated “I'm a lovable person” felt worse afterward, not better (Wood, Perunovic & Lee, 2009). The answer isn't to stop writing big wants. Add a date and a next step, and write a bridge beside any want that feels out of reach."],
+["The bridge formula","Start with something true now, then point it forward: “I'm learning to…”, “I'm becoming someone who…”, “I'm working on…”."],
+["Examples","",["Instead of “I'm disciplined”: “I'm learning to keep small promises to myself.”","Instead of “I'm calm”: “I'm getting better at catching my alarm early.”","Instead of “I'm great with money”: “I'm building a habit of checking my money every Sunday.”","Instead of “I love my body”: “I'm learning to treat my body like it's on my team.”"]],
+["Back it with proof","Each time you keep a small promise, write it down. Proof turns a bridge into a belief."],
+["Say it at the cue","Use your bridge right when the old program usually starts: the 9 PM moment, the Monday dread, the moment before you snap."],
+["Belief can follow action","You don't have to fully believe it first. Act a little, notice the proof, and let the belief catch up."]
+],
+stories:[["Composite example: the public speaker","Renee froze every time she presented. “I'm a confident speaker” made her cringe. Her bridge was “I'm learning to say my first line slowly.” She practiced just that opening line until it felt easy, and then her opening minute. The bridge held because every part of it was true."]],
+visuals:[
+{t:"canyon", title:"Old code, bridge, too big", left:{h:"Old code",items:["“I'm terrible with money.”","“I always quit.”"]}, mid:{h:"Bridge: true now, pointing forward",items:["“I'm learning to check my bank app every Sunday.”","“I'm learning to keep small promises.”"]}, right:{h:"Too big to believe (yet)",items:["“I'm amazing with money.”","“I never quit anything.”"]}},
+{t:"formula", title:"Build a bridge", items:[["True now","Something you can say without arguing"],"+",["Direction","“I'm learning to…”"],"+",["Proof","One small action today"]]},
+{t:"worksheet", title:"My bridge statements", fields:["Old code I say about myself","My bridge statement (true now, pointing forward)","When I'll say it (the cue)","Today's proof"]}
+],
+hook:"Say what's true now, and point it forward.",
+laws:[["Bridges","Say what's true now, and point it forward."]],
+steps:["Write down one piece of old code you say about yourself.","Turn it into a bridge statement.","Pick the cue where you'll say it.","Log one proof today, however small."],
+drill:"Say your bridge at the cue, then do one small thing that proves it.",
+reflect:["Which positive statement have you tried that never felt true?","What's one small promise you could keep today to prove your bridge?"],
+cards:[
+["Who can big affirmations backfire for?","People with low self-esteem, in one study (Wood, Perunovic & Lee, 2009)."],
+["What is a bridge statement?","A statement that's true now and points where you're going."],
+["Give two bridge openers.","“I'm learning to…” and “I'm becoming someone who…”"],
+["What turns a bridge into a belief?","Proof: small promises kept and written down."],
+["When should you say your bridge?","At the cue, right when the old program usually starts."],
+["Do you need to believe it fully first?","No. Act a little, collect proof, and belief can follow."],
+["What was Renee's bridge?","“I'm learning to say my first line slowly.”"],
+["Bridge for “I always quit”?","“I'm learning to keep small promises to myself.”"]
+],
+quiz:[
+["Why can “I'm amazing” backfire?",["It's too short","If you don't believe it, the gap can make you feel worse","It's rude","It only works out loud"],1,"A statement that fights your beliefs can backfire."],
+["Which is a bridge statement?",["“I'm perfect with money.”","“I'm terrible with money.”","“I'm learning to check my money every Sunday.”","“Money doesn't matter.”"],2,"It's true now and points forward."],
+["What makes a bridge stronger over time?",["Saying it louder","Proof from small promises kept","Saying it 100 times","Never thinking about it"],1,"Proof turns a bridge into a belief."],
+["Renee practiced…",["Her whole talk every day","Only her first line, then her first minute","Nothing","Saying “I'm confident”"],1,"She started with what was true and small."]
+]
+});
+
+M({
+n:10, part:4, title:"Rehearse the Hard Moment", time:"About 20 minutes",
+big:"Rehearse it in your head. Rerun it in your life.",
+context:"Picturing the win feels good but changes little. Picturing the hard moment, and what you'll do when it comes, works much better. You're writing the new code before you need it.",
+points:[
+["Start with your daily write","Your 30-day daily write is your list of wants. Each week, pick one of them and run it through WOOP so it gets a plan, not just a line on a page."],
+["Daydreaming vs. rehearsal","Only imagining success can make you relax as if you'd already arrived. Gabriele Oettingen's research found that pairing the wish with the obstacle works better. Her method is called WOOP: Wish, Outcome, Obstacle, Plan."],
+["If-then plans","An if-then plan links a cue to an action: “When it's 9 PM and the phone is in my hand, I'll plug it in across the room.” A review of 94 studies found these plans made people noticeably more likely to reach their goals (Gollwitzer & Sheeran, 2006)."],
+["Write the goal so you can track it","Make it specific, written and dated. “Get healthier” is a wish. “Walk 20 minutes after lunch, five days a week, starting Monday” is a goal."],
+["Name the obstacle inside you","Ask, “What inside me usually gets in the way?” Tiredness, the phone, a feeling, a person. Name it so you can plan for it."],
+["Rehearse the scene","Close your eyes for two minutes. See the place, the time and the cue. Feel the pull of the old habit. Then see yourself make the new move. Do it daily for a week."],
+["One move in 24 hours","Take one small action within a day of writing the plan. It tells your brain this is real."]
+],
+stories:[["Composite example: the evening drink","David wanted to cut back on his after-work drink. His obstacle wasn't the drink. It was walking into the kitchen tired at 6 PM. His if-then plan: “When I walk in at 6, I'll change clothes and make a sparkling water before I open the fridge.” He rehearsed the kitchen scene each morning for a week."]],
+visuals:[
+{t:"formula", title:"WOOP (Gabriele Oettingen)", items:[["Wish","What do I want?"],"→",["Outcome","What's the best result?"],"→",["Obstacle","What inside me gets in the way?"],"→",["Plan","When ___, I will ___."]]},
+{t:"compare", title:"Daydream vs. rehearsal", left:{h:"Daydream",items:["See the win only","Feels good, changes little","Surprised when the obstacle shows up"]}, right:{h:"Rehearsal",items:["See the win and the hard moment","Plan the move for the cue","Ready when the obstacle shows up"]}},
+{t:"worksheet", title:"My plan for the hard moment", fields:["My wish: one specific goal with a date","The best outcome if I do it","The obstacle inside me","My if-then plan: When ___, I will ___.","My one move in the next 24 hours"]}
+],
+hook:"Rehearse it in your head. Rerun it in your life.",
+laws:[["Rehearsal","Picture the hard moment, not just the win."]],
+steps:["Fill in your WOOP worksheet.","Write your if-then plan on a card or your phone's lock screen.","Rehearse the scene for two minutes each morning this week.","Take one move within 24 hours."],
+drill:"Two minutes each morning: see the cue, feel the pull, see your new move.",
+reflect:["What's the moment where your plans usually fall apart?","What will you do at that exact moment next time?"],
+cards:[
+["What does WOOP stand for?","Wish, Outcome, Obstacle, Plan (Gabriele Oettingen)."],
+["Why can daydreaming the win backfire?","It can make you relax as if you'd already arrived."],
+["What is an if-then plan?","A plan linking a cue to an action: “When ___, I will ___.”"],
+["What did a review of 94 studies find about if-then plans?","They made people noticeably more likely to reach goals (Gollwitzer & Sheeran, 2006)."],
+["Make “get healthier” a goal.","For example: “Walk 20 minutes after lunch, five days a week, starting Monday.”"],
+["Which obstacle do you plan for?","The one inside you: tiredness, a feeling, the phone, a person."],
+["How long is the daily rehearsal?","About two minutes."],
+["What did David plan for?","Walking into the kitchen tired at 6 PM."]
+],
+quiz:[
+["What makes rehearsal different from daydreaming?",["It's longer","It includes the obstacle and your plan for it","It's done at night","It's only for athletes"],1,"Rehearsal pictures the hard moment and the move."],
+["Which is an if-then plan?",["“I'll be better at mornings.”","“When my alarm rings, I'll put my feet on the floor before I touch my phone.”","“I wish I were a morning person.”","“Mornings are hard.”"],1,"It names the cue and the action."],
+["In WOOP, the second O stands for…",["Outcome","Opportunity","Obstacle","Option"],2,"Wish, Outcome, Obstacle, Plan."],
+["David's real obstacle was…",["The drink","Walking into the kitchen tired at 6 PM","His friends","The weekend"],1,"Naming the true obstacle let him plan the move."]
+]
+});
+
+M({
+n:11, part:4, title:"One Witness", time:"About 10 minutes",
+big:"A goal with a witness is harder to quietly drop.",
+context:"Most goals die in silence. Nobody notices, so nothing changes. One person who hears your progress every week turns a private wish into a promise you keep.",
+points:[
+["Why a witness works","When someone expects an update, you're more likely to act before the update is due. In a small study by Gail Matthews at Dominican University, people who wrote their goals and sent weekly progress reports to a friend got more done than people who only thought about their goals."],
+["Pick the right witness","",["Someone who'll ask, not nag.","Someone who wants good things for you.","Someone who won't shame a slip.","Not someone who competes with you or gains if you stay stuck."]],
+["The weekly check-in","Same day each week, two minutes: what I said I'd do, what I did, what got in the way, and my next move."],
+["Make it easy to say yes","Ask clearly: “Can I text you every Friday with one line on my goal? You don't have to fix anything. Just reply.”"],
+["Return the favor","Being someone else's witness keeps you sharp too. Friends, couples and coworkers can pair up."],
+["For leaders","Teams can use the same move: short weekly commitments said out loud, followed up without blame."]
+],
+stories:[["Composite example: the Friday text","Sam and his brother texted each other one line every Friday about their goals: Sam's Sunday planning, his brother's gym visits. Some weeks the line was “missed it.” The reply was always the same: “What's next week's move?” Neither of them quit."]],
+visuals:[
+{t:"flow", title:"The weekly check-in", items:["What I said I'd do","What I did","What got in the way","My next move"], loop:true},
+{t:"compare", title:"A poor fit vs. a good witness", left:{h:"Poor fit",items:["Nags or lectures","Competes with you","Shames a slip","Gains if you stay stuck"]}, right:{h:"Good witness",items:["Asks and listens","Wants good things for you","Treats a slip as information","Replies, even briefly"]}},
+{t:"worksheet", title:"My witness plan", fields:["My witness","What I'll ask them, word for word","Check-in day and time","The one line I'll send"]}
+],
+hook:"Tell one person. Report every Friday.",
+laws:[["Witness","A goal with a witness is harder to quietly drop."]],
+steps:["Choose your witness.","Ask them, word for word, using your script.","Put the check-in day in your calendar.","Send your first one-line update this week."],
+drill:"Every Friday, send one line: what I did, what got in the way, my next move.",
+reflect:["Who in your life would make a good witness, and why?","What gets in the way of asking for support?"],
+cards:[
+["Why does a witness help?","When someone expects an update, you're more likely to act before it's due."],
+["What did Gail Matthews' study compare?","People who sent weekly progress reports to a friend versus people who only thought about their goals."],
+["Name two signs of a good witness.","They ask instead of nagging, and they don't shame a slip."],
+["What goes in the weekly check-in?","What I said I'd do, what I did, what got in the way, my next move."],
+["How long should the check-in take?","About two minutes."],
+["How do you make it easy for a witness to say yes?","Ask clearly and say they don't have to fix anything, just reply."],
+["What's the reply when someone says “missed it”?","“What's next week's move?”"],
+["How can leaders use this?","Short weekly commitments said out loud, followed up without blame."]
+],
+quiz:[
+["Which person is the best witness?",["Someone who competes with you","Someone who nags","Someone who asks, listens and doesn't shame a slip","Someone who gains if you stay stuck"],2,"A good witness wants good things for you and treats a slip as information."],
+["How often is the check-in?",["Daily","Weekly","Yearly","Only when you succeed"],1,"Same day each week."],
+["What's the best way to ask someone to be your witness?",["Hint at it","Ask clearly and keep it small: one line, just reply","Ask them to coach you daily","Don't ask; just send updates"],1,"A clear, small ask is easy to say yes to."],
+["When Sam's brother missed a week, the reply was…",["“You failed.”","“What's next week's move?”","Nothing","“Start over at day one.”"],1,"A slip is information. The next move matters most."]
+]
+});
+
+M({
+n:12, part:4, title:"The Ten-Week Runway", time:"About 15 minutes",
+big:"Give it about ten weeks. A slip in week three is normal, not a verdict.",
+context:"The 21-day habit is a myth. Real habits take longer, and that's good news: if you're struggling in week three, you're on schedule. This module puts all four moves on a runway long enough to take off, and shows you how to run them again.",
+points:[
+["How long it really takes","In a University College London study, people built one new daily habit. It took a median of 66 days to feel automatic, with a range from 18 to 254 days (Lally and colleagues, 2010)."],
+["One slip doesn't reset you","In the same study, missing a single day didn't meaningfully set people back. What matters is getting back on the next day."],
+["Start smaller than you think","Two minutes, one page, one walk around the block. Grow it once it runs on its own."],
+["Anchor it","Attach the new habit to something you already do every day: after your coffee, after you park the car, after you brush your teeth."],
+["Review weekly","Every week, reread your receipt from Module 1. Has a new line shown up? If not, adjust the cue, the routine or the reward."],
+["Run the four moves again","When another result needs changing, run it again: Realize, Recognize, Remove, Replace. It gets faster every time."]
+],
+stories:[["Composite example: week three","Nia started a 10-minute morning plan. Week one was easy, and week three was rough: she missed four days. She checked her tracker, saw 13 days done, and started again on day 22. By week nine she noticed she was planning without thinking about it."]],
+visuals:[
+{t:"ladder", title:"What the ten weeks usually feel like", items:["Weeks 1–2: clunky and unfamiliar","Weeks 3–4: the dip, when slips are normal","Weeks 5–7: easier on most days","Weeks 8–10: starting to run on its own","After: review the receipt and pick the next one"], note:"Typical, not a rule. Some habits take less time and some take more."},
+{t:"tracker", title:"70-day tracker: tick each day you did it", days:70},
+{t:"rate", title:"Re-rate your receipts (compare with Module 1)", items:["Money","Health and energy","Work","Relationships","Peace of mind","How I spend my time"]}
+],
+hook:"A slip is information, not a verdict.",
+laws:[["Runway","Give it about ten weeks. Get back on the next day."]],
+steps:["Pick one habit and make it smaller than you think you need.","Anchor it to something you already do every day.","Start the 70-day tracker today.","Put a weekly receipt review in your calendar."],
+drill:"Tick the tracker every night. If you missed today, write tomorrow's anchor instead of a judgment.",
+reflect:["What's your plan for the week-three dip?","Which result will you run the four moves on next?"],
+cards:[
+["Median days until a habit runs on autopilot?","About 66 days (Lally and colleagues, 2010)."],
+["What was the range in that study?","From 18 to 254 days."],
+["Does missing one day reset you?","No. Missing a single day didn't meaningfully set people back."],
+["What does “anchor it” mean?","Attach the new habit to something you already do every day."],
+["How small should you start?","Smaller than you think: two minutes, one page, one walk."],
+["What happens weekly?","Reread your receipt and adjust the cue, routine or reward if needed."],
+["What do you do after ten weeks?","Review the receipt and run the four moves on the next result."],
+["When is the usual dip?","Around weeks 3 and 4."]
+],
+quiz:[
+["How long did a new habit take to feel automatic, on average, in the UCL study?",["7 days","21 days","About 66 days","One year"],2,"The median was about 66 days, with a wide range."],
+["You missed a day in week three. What now?",["Start over at day one","Quit","Get back on tomorrow","Double the habit tomorrow"],2,"One missed day didn't meaningfully set people back. Get back on the next day."],
+["Which is an anchor?",["“Whenever I feel like it”","“After I pour my coffee”","“Someday”","“When I'm motivated”"],1,"An anchor is something you already do every day."],
+["Nia saw 13 days on her tracker after a rough week. What did that show her?",["She'd failed","Progress was still there, so she kept going","Trackers don't work","She should quit"],1,"The tracker showed proof, so a rough week didn't become a verdict."]
+]
+});
+
+/* Seed to Harvest edition: King James Version (public domain), quoted exactly; italic supplied words shown plain. */
+const FAITH={
+1:{garden:"Read the harvest",seed:"Every harvest started as a seed. Your results show what has been sown, and you reap what you sow, more than you sow, and later than you sow.",verses:[["Galatians 6:7","Be not deceived; God is not mocked: for whatsoever a man soweth, that shall he also reap."],["Matthew 13:23","But he that received seed into the good ground is he that heareth the word, and understandeth it; which also beareth fruit, and bringeth forth, some an hundredfold, some sixty, some thirty."]],pray:"Lord, show me what I've been sowing, without shame, so I can sow something better.",faithQ:"What harvest do you want to see a year from now, and what seed would grow it?"},
+2:{garden:"Read the harvest",seed:"Old seeds keep coming up until you plant new ones. Even the apostle Paul felt the pull of the old program.",verses:[["Romans 7:15","For that which I do I allow not: for what I would, that do I not; but what I hate, that do I."],["Romans 12:2","And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God."]],pray:"Renew my mind. Help me plant new code where the old program keeps running.",faithQ:"Where do you do what you don't want to do, the way Paul describes?"},
+3:{garden:"Check the soil",seed:"A good farmer checks the soil before planting. Your body is the soil where your reactions start.",verses:[["Psalm 139:23-24","Search me, O God, and know my heart: try me, and know my thoughts: And see if there be any wicked way in me, and lead me in the way everlasting."]],pray:"Search me, God. Show me what's happening in me before it grows.",faithQ:"What would you ask God to search in you this week?"},
+4:{garden:"Check the soil",seed:"Words are seeds. You eat the fruit of what you say, so plant words you want to harvest.",verses:[["Proverbs 18:21","Death and life are in the power of the tongue: and they that love it shall eat the fruit thereof."],["James 3:4","Behold also the ships, which though they be so great, and are driven of fierce winds, yet are they turned about with a very small helm, whithersoever the governor listeth."]],pray:"Set a guard over my mouth. Let me speak life over myself and others.",faithQ:"What fruit are your most common words growing?"},
+5:{garden:"Check the soil",seed:"Whatever lands on your soil grows there, and thorns choke good seed. Guard the field.",verses:[["Proverbs 4:23","Keep thy heart with all diligence; for out of it are the issues of life."],["Philippians 4:8","Finally, brethren, whatsoever things are true, whatsoever things are honest, whatsoever things are just, whatsoever things are pure, whatsoever things are lovely, whatsoever things are of good report; if there be any virtue, and if there be any praise, think on these things."]],pray:"Help me guard my heart, and fill it with what is true, pure and lovely.",faithQ:"What thorns are choking your good seed right now?"},
+6:{garden:"Pull the weeds",seed:"You can't pull weeds in a storm. Let the wind settle, then get to work.",verses:[["Psalm 46:10","Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth."],["James 1:19-20","Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath: For the wrath of man worketh not the righteousness of God."]],pray:"Help me be still, swift to hear, slow to speak and slow to anger.",faithQ:"When is being still hardest for you, and what would help?"},
+7:{garden:"Pull the weeds",seed:"Own your field without cursing the ground. You tend what's yours, and there's no condemnation in starting again.",verses:[["Philippians 3:13-14","Brethren, I count not myself to have apprehended: but this one thing I do, forgetting those things which are behind, and reaching forth unto those things which are before, I press toward the mark for the prize of the high calling of God in Christ Jesus."],["Romans 8:1","There is therefore now no condemnation to them which are in Christ Jesus, who walk not after the flesh, but after the Spirit."]],pray:"Thank you that there's no condemnation. Show me my next move, and give me the strength to take it.",faithQ:"What's behind you that you need to let go of so you can reach forward?"},
+8:{garden:"Pull the weeds",seed:"A grudge is a root of bitterness. Left in the ground, it springs up and chokes the crop. Forgiving pulls the root. It never means going back to someone who isn't safe.",verses:[["Hebrews 12:15","Looking diligently lest any man fail of the grace of God; lest any root of bitterness springing up trouble you, and thereby many be defiled;"],["Ephesians 4:31-32","Let all bitterness, and wrath, and anger, and clamour, and evil speaking, be put away from you, with all malice: And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ’s sake hath forgiven you."]],pray:"Help me forgive as I've been forgiven, and keep me wise and safe while I do.",faithQ:"What root of bitterness is ready to come out of your soil?"},
+9:{garden:"Plant and water",seed:"A mustard seed of faith is enough to plant. Small, true belief grows.",verses:[["Mark 9:24","And straightway the father of the child cried out, and said with tears, Lord, I believe; help thou mine unbelief."],["Matthew 17:20","And Jesus said unto them, Because of your unbelief: for verily I say unto you, If ye have faith as a grain of mustard seed, ye shall say unto this mountain, Remove hence to yonder place; and it shall remove; and nothing shall be impossible unto you."]],pray:"Lord, I believe. Help my unbelief.",faithQ:"Where do you believe, and where do you need help with unbelief?"},
+10:{garden:"Plant and water",seed:"A wise farmer plans for the drought, not just the rain. Count the cost, make a Storm Plan, then plant.",verses:[["Luke 14:28","For which of you, intending to build a tower, sitteth not down first, and counteth the cost, whether he have sufficient to finish it?"],["Proverbs 16:9","A man’s heart deviseth his way: but the LORD directeth his steps."]],pray:"I'll make my plans. Lord, direct my steps.",faithQ:"What storm do you need a plan for, and what will you do when it comes?"},
+11:{garden:"Plant and water",seed:"One plants, another waters, and God gives the increase. Don't farm alone. Find a watering partner.",verses:[["Ecclesiastes 4:9-10","Two are better than one; because they have a good reward for their labour. For if they fall, the one will lift up his fellow: but woe to him that is alone when he falleth; for he hath not another to help him up."],["1 Corinthians 3:6","I have planted, Apollos watered; but God gave the increase."]],pray:"Send me a faithful watering partner, and make me one for someone else.",faithQ:"Who could be your watering partner, and when will you ask them?"},
+12:{garden:"Plant and water",seed:"First the blade, then the ear, then the full corn. Rain or shine, the farmer still waters, and a dry day isn't a dead crop.",verses:[["Galatians 6:9","And let us not be weary in well doing: for in due season we shall reap, if we faint not."],["Mark 4:28","For the earth bringeth forth fruit of herself; first the blade, then the ear, after that the full corn in the ear."],["Lamentations 3:22-23","It is of the LORD’s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness."]],pray:"Keep me planting when I can't see growth yet. Your mercies are new this morning.",faithQ:"What will you do on a dry day so you don't quit?"}
+};
+MODS.forEach(m=>{const f=FAITH[m.n];if(!f)return;Object.assign(m,{garden:f.garden,seed:f.seed,verses:f.verses,pray:f.pray});m.reflect=m.reflect.concat([f.faithQ]);m.cards=m.cards.concat([["Memory verse: "+f.verses[0][0],f.verses[0][1]]])});
+
+</script>
+<script>
+{
+const K0='seed-to-harvest-workbook-v1';
+let K=K0;
+let S={v:{},done:{},rev:{},last:0};
+let UID=null,IS_COACH=false,ME={name:'',email:''},SYNC='';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){};queueSync()};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const pdate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=pdate(s);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const nice=s=>pdate(s).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const MO=MODS.slice().sort((a,b)=>a.n-b.n);
+const PARTS=[
+["Realize: read the harvest",1,2],
+["Recognize: check the soil",3,5],
+["Remove: pull the weeds",6,8],
+["Replace: plant and water",9,12]];
+const NM=12;
+const ZC=['var(--z1)','var(--z2)','var(--z3)','var(--z4)','var(--z5)','var(--z6)','var(--z7)'];
+const ZD=['#2b1d0e','#4a3016','#5A3A1A','#1F4A2C','#2F7A45','#24563a','#1a3a24'];
+const ZH=['#5A3A1A','#8A5A2B','#2F7A45','#D9A441'];
+const partOf=n=>PARTS.findIndex(p=>n>=p[1]&&n<=p[2]);
+const val=k=>S.v[k];
+const totalSteps=MO.reduce((s,m)=>s+m.steps.length,0);
+const totalQ=MO.reduce((s,m)=>s+m.quiz.length,0);
+const ms=document.getElementById('main');
+
+function railHTML(cur){
+  let h=`<div class="brand">Seed to Harvest Workbook<small>The Reprogrammed Life, faith edition, by Julius Fellows, MS, LPC</small></div>
+  <div class="acct"><span>${esc(ME.name||ME.email)}</span><span class="syncst">${esc(SYNC)}</span><button class="lnk" data-act="signout">Sign out</button></div>
+  <div class="tools">
+  ${IS_COACH?`<a href="#coach" class="${cur==='coach'||String(cur).startsWith('client-')?'cur':''}"><b>Coach dashboard</b></a>`:''}
+  <a href="#home" class="${cur==='home'?'cur':''}">Start here & progress map</a>
+  <a href="#write" class="${cur==='write'?'cur':''}"><b>Write the vision: 30-day daily write</b></a>
+  <a href="#daily" class="${cur==='daily'?'cur':''}">Daily watering routine</a>
+  <a href="#plan" class="${cur==='plan'?'cur':''}">10-week action plan</a>
+  <a href="#laws" class="${cur==='laws'?'cur':''}">The 12 lines and memory verses</a>
+  <a href="#review" class="${cur==='review'?'cur':''}">Review & mixed quiz</a>
+  <a href="#notes" class="${cur==='notes'?'cur':''}">My notes & answers</a></div>`;
+  PARTS.forEach((p,i)=>{
+    h+=`<div class="ptl">Move ${i+1}: ${esc(p[0])}</div>`;
+    for(let n=p[1];n<=p[2];n++){const m=MO[n-1];h+=`<a href="#s${n}" class="${cur==='s'+n?'cur':''}"><span class="n ${S.done[n]?'ok':''}">${n}</span><span>${esc(m.title)}</span></a>`}
+  });
+  return '<div class="railin">'+h+'</div>';
+}
+function setRail(cur){
+  document.getElementById('rail').innerHTML=railHTML(cur);
+  document.getElementById('drawerin').innerHTML=railHTML(cur).replace(/^<div class="railin">/,'').replace(/<\/div>$/,'');
+}
+
+/* ---------- visuals ---------- */
+const V={
+cards:(v)=>`<div class="v-cards">${v.items.map(it=>`<div><b>${esc(it[1])}</b><span>${esc(it[2])}</span></div>`).join('')}</div>`,
+formula:(v)=>`<div class="v-form">${v.items.map(it=>typeof it==='string'?`<span class="op">${esc(it)}</span>`:`<div class="tk"><b>${esc(it[0])}</b><span>${esc(it[1])}</span></div>`).join('')}</div>`,
+flow:(v)=>`<div class="v-flow">${v.items.map((it,i)=>`<span class="st">${esc(it)}</span>${i<v.items.length-1?'<span class="ar" aria-hidden="true">→</span>':''}`).join('')}${v.loop?'<span class="ar" aria-hidden="true">↻</span>':''}</div>`,
+stack:(v)=>{const n=v.items.length;return `<div class="v-stack">${v.items.map((it,i)=>`<div style="width:${100-((n-1-i)*(28/Math.max(1,n-1))).toFixed(1)}%;background:${ZD[Math.min(4,Math.round(i*4/Math.max(1,n-1)))]}"><b>${esc(it[0])}</b><span>${esc(it[1])}</span></div>`).join('')}</div>`},
+compare:(v)=>`<div class="v-cmp"><div><h4>${esc(v.left.h)}</h4><ul>${v.left.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="g"><h4>${esc(v.right.h)}</h4><ul>${v.right.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`,
+iceberg:(v)=>`<div class="v-ice"><div class="itop"><h4>${esc(v.top.h)}</h4><ul>${v.top.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="wl"></div><div class="ibot"><h4>${esc(v.bottom.h)}</h4><ul>${v.bottom.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`,
+canyon:(v)=>`<div class="v-can">${['left','mid','right'].map((k,i)=>`<div class="${i===1?'m':i===2?'r':''}"><h4>${esc(v[k].h)}</h4><ul>${v[k].items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`,
+tree:(v)=>`<div class="v-tree"><div class="lb">The fruit: negative emotions (they all boil down to anger)</div><div class="crown">${v.fruit.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="trunk">${esc(v.trunk)}</div><div class="roots">${v.roots.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="lb">The roots that feed it</div><div class="axe">The axe: ${esc(v.axe)}</div></div>`,
+spectrum:(v)=>`<div class="v-spec"><div class="bar" aria-hidden="true"></div><div><div><h4>${esc(v.top.h)}</h4><ul>${v.top.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>${esc(v.bottom.h)}</h4><ul>${v.bottom.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`,
+ladder:(v)=>`<ol class="v-lad">${v.items.map((x,i)=>`<li style="--i:${v.items.length>8?Math.floor(i/2):i}">${esc(x)}</li>`).join('')}</ol>`,
+bars:(v)=>{const mx=Math.max(...v.items.map(x=>x[1]));return `<div class="v-bars">${v.items.map(x=>`<div class="br"><span>${esc(x[0])}</span><div class="tr"><i style="width:${(x[1]/mx*100).toFixed(1)}%"></i></div><b>${esc(x[1])}%</b></div>`).join('')}</div>`},
+rate:(v,n,vi)=>{const ks=v.items.map((x,i)=>`rt-${n}-${vi}-${i}`);const vals=ks.map(k=>+(val(k)??5));const avg=(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1);
+  return `<div class="v-rate" data-rate="${n}-${vi}">${v.items.map((x,i)=>`<label for="${ks[i]}"><span>${esc(x)}</span><output id="o-${ks[i]}">${vals[i]}</output><input type="range" min="1" max="10" step="1" id="${ks[i]}" data-k="${ks[i]}" value="${vals[i]}"></label>`).join('')}<p class="avg">Average: <span id="avg-${n}-${vi}">${avg}</span> / 10</p></div>`},
+receipt:(v)=>`<div class="v-rcpt"><div class="rh">Your receipt</div>${v.items.map(x=>`<div class="ri"><span class="rl">Result</span><b>${esc(x[0])}</b><span class="rl">Paid for by</span><span>${esc(x[1])}</span></div>`).join('')}<div class="rt"><span>Total</span><span>One habit to change</span></div></div>`,
+swap:(v)=>`<div class="v-swap">${v.items.map(x=>`<div class="sw"><s>${esc(x[0])}</s><span class="ar" aria-hidden="true">→</span><b>${esc(x[1])}</b><span class="wy">${esc(x[2])}</span></div>`).join('')}</div>`,
+meter:(v)=>`<div class="v-meter">${v.items.map((x,i)=>`<div class="mz z${i}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`,
+tally:(v,n,vi)=>`<div class="scroll"><table class="v-tal"><thead><tr><th>Word</th>${Array.from({length:v.days},(_,d)=>`<th>Day ${d+1}</th>`).join('')}</tr></thead><tbody>${v.words.map((w,wi)=>`<tr><th scope="row">${esc(w)}</th>${Array.from({length:v.days},(_,d)=>{const k=`ty-${n}-${vi}-${wi}-${d}`;const c=+(val(k)||0);return `<td><button class="tb" data-act="tally" data-k="${k}" aria-label="${esc(w)}, day ${d+1}: ${c}. Tap to add one.">${c}</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div><div class="row" style="margin-top:12px"><span class="small">Tap a box each time you catch yourself saying that word.</span><button class="btn" data-act="tyreset" data-p="ty-${n}-${vi}-">Clear the tally</button></div>`,
+tracker:(v,n,vi)=>`<div class="v-trk" data-days="${v.days}">${Array.from({length:v.days},(_,d)=>{const k=`tr-${n}-${vi}-${d}`;return `<label title="Day ${d+1}"><input type="checkbox" data-k="${k}" ${val(k)?'checked':''} aria-label="Day ${d+1}">${d+1}</label>`}).join('')}</div><div class="row" style="margin-top:12px"><span class="small" id="trc-${n}-${vi}"></span><button class="btn" data-act="trreset" data-p="tr-${n}-${vi}-" data-d="${v.days}">Restart the count</button></div>`,
+timedq:(v,n,vi)=>`<div class="v-tq">${v.items.map((x,i)=>{const k=`tq-${n}-${vi}-${i}`;return `<div class="qq"><div class="qh"><b>${i+1}. ${esc(x[0])}</b><button class="btn" data-act="timer" data-sec="${x[1]}">Start ${x[1]}s</button></div><textarea id="${k}" data-k="${k}" aria-label="${esc(x[0])}">${esc(val(k)||'')}</textarea></div>`}).join('')}</div>`,
+worksheet:(v,n,vi)=>`<div>${v.fields.map((f,i)=>{const k=`ws-${n}-${vi}-${i}`;return `<label class="fl" for="${k}"><b>${esc(f)}</b><textarea id="${k}" data-k="${k}">${esc(val(k)||'')}</textarea></label>`}).join('')}<button class="btn p" data-act="copyws" data-p="ws-${n}-${vi}-" data-n="${v.fields.length}">Copy my worksheet</button></div>`,
+mindstorm:(v,n,vi)=>{const qk=`ms-${n}-${vi}-q`;return `<label class="fl" for="${qk}"><b>My question (start with “What can I do to…”)</b><input type="text" id="${qk}" data-k="${qk}" value="${esc(val(qk)||'')}" placeholder="What can I do to…"></label><div class="v-ms">${Array.from({length:20},(_,i)=>{const k=`ms-${n}-${vi}-${i}`;return `<label for="${k}"><span>${i+1}.</span><input type="text" id="${k}" data-k="${k}" value="${esc(val(k)||'')}"></label>`}).join('')}</div><div class="row" style="margin-top:12px"><button class="btn p" data-act="copyms" data-p="ms-${n}-${vi}-">Copy my 20 ideas</button><button class="btn" data-act="clearms" data-p="ms-${n}-${vi}-">Start a fresh page</button></div>`},
+funnel:(v)=>`<div class="v-fun">${v.items.map((x,i)=>`<div style="width:${100-i*22}%;background:${ZD[Math.min(4,1+i)]}"><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div>`,
+rings:(v)=>{const F=['#1F4A2C','#2F7A45','#D9A441','#F3EBDD'],T=['#fff','#fff','#1c1c1c','#1c1c1c'];let h='';
+  for(let i=0;i<v.items.length;i++){const x=v.items[i];h=i===0?`<div class="nb core" style="background:${F[0]};color:${T[0]}">${esc(x)}<small>${esc(v.core||'')}</small></div>`:`<div class="nb" style="background:${F[i%4]};color:${T[i%4]}"><span>${esc(x)}</span>${h}</div>`}
+  return `<div class="v-nest">${h}</div>`}
+};
+function visual(v,n,vi){return `<div class="panel"><div class="vt">${esc(v.title)}</div>${(V[v.t]||V.cards)(v,n,vi)}${v.note?`<p class="vnote">${esc(v.note)}</p>`:''}</div>`}
+
+/* ---------- module page ---------- */
+const deck={};
+function modView(n){
+  const m=MO[n-1];if(!m)return homeView();
+  S.last=n;save();
+  const pi=partOf(n);
+  const done=S.done[n];
+  let h=`<section class="hero band"><div class="wrap">
+   <h1>${esc(m.title)}</h1>
+   <p class="big">${esc(m.big)}</p>
+   <p class="lab">Module ${n} of ${NM} · Move ${pi+1}: ${esc(PARTS[pi][0])}</p>
+   <div class="meta"><span class="pill">${esc(m.time)}</span>
+   <button class="pill ${done?'okd':''}" data-act="done" data-n="${n}">${done?'Completed ✓':'Mark module complete'}</button></div>
+  </div></section>
+  <div class="band"><div class="wrap">
+  <section class="sec"><h2>Why this module matters</h2><p class="lead">${esc(m.context)}</p></section>
+  <section class="sec word"><h2>Seed to Harvest: ${esc(m.garden)}</h2><p class="lead">${esc(m.seed)}</p><div class="verses">${m.verses.map(v=>`<blockquote class="vs"><p>${esc(v[1])}</p><cite>${esc(v[0])} (KJV)</cite></blockquote>`).join('')}</div><div class="pray"><span>Pray it</span>${esc(m.pray)}</div></section>
+  <section class="sec"><h2>See it</h2>${m.visuals.map((v,vi)=>visual(v,n,vi)).join('')}</section>
+  <section class="sec"><h2>What to know</h2><div class="pts">${m.points.map(p=>`<div class="pt"><h3>${esc(p[0])}</h3>${p[1]?`<p>${esc(p[1])}</p>`:''}${p[2]?`<ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('')}</div></section>
+  ${m.stories&&m.stories.length?`<section class="sec"><h2>What it looks like in real life</h2><div class="two">${m.stories.map(s=>`<div class="story"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('')}</div></section>`:''}
+  <section class="sec"><div class="hook alt"><span>Memory hook</span>${esc(m.hook)}</div></section>
+  ${m.laws&&m.laws[0]&&m.laws[0][1]!==m.hook?`<section class="sec"><div class="hook"><span>Line to remember</span>${esc(m.laws[0][1])}</div></section>`:''}
+  <section class="sec"><h2>Do it within 24 hours</h2><ul class="checks">${m.steps.map((s,i)=>{const k=`st-${n}-${i}`;return `<li><label><input type="checkbox" data-k="${k}" ${val(k)?'checked':''}><span>${esc(s)}</span></label></li>`}).join('')}</ul><div class="drill">Daily drill: ${esc(m.drill)}</div></section>
+  <section class="sec"><h2>Reflect</h2>${m.reflect.map((r,i)=>{const k=`rf-${n}-${i}`;return `<label class="fl" for="${k}"><b>${esc(r)}</b><textarea id="${k}" data-k="${k}">${esc(val(k)||'')}</textarea></label>`}).join('')}<p class="small">Saved in this browser only. Use “My notes & answers” to copy everything out.</p></section>
+  <section class="sec"><h2>Recall: flashcards</h2><div id="deck-${n}"></div></section>
+  <section class="sec"><h2>Check yourself</h2>${m.quiz.map((q,i)=>quizHTML(q,`qz-${n}-${i}`,val(`qz-${n}-${i}`))).join('')}</section>
+  <nav class="pager">${n>1?`<a href="#s${n-1}"><span>Previous</span>${n-1}. ${esc(MO[n-2].title)}</a>`:'<a href="#home"><span>Back</span>Start here</a>'}${n<NM?`<a href="#s${n+1}" style="text-align:right"><span>Next</span>${n+1}. ${esc(MO[n].title)}</a>`:'<a href="#review" style="text-align:right"><span>Next</span>Review everything</a>'}</nav>
+  </div></div>`;
+  ms.innerHTML=h;
+  deck[n]=deck[n]||{i:0,f:false};
+  drawDeck(n);
+  updTrackers();
+}
+function quizHTML(q,k,ch){
+  const a=ch!==undefined&&ch!==null&&ch!=='';
+  return `<div class="q" data-q="${esc(k)}"><p>${esc(q[0])}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt ${a?(i===q[2]?'r':(+ch===i?'w':'')):''}" data-act="ans" data-k="${esc(k)}" data-i="${i}" data-c="${q[2]}" ${a?'disabled':''}>${esc(o)}</button>`).join('')}</div>${a?`<p class="why">${+ch===q[2]?'Correct. ':'Not quite. '}${esc(q[3])}</p>`:''}</div>`;
+}
+function drawDeck(n){
+  const el=document.getElementById('deck-'+n);if(!el)return;
+  const m=MO[n-1],d=deck[n],c=m.cards[d.i];
+  el.innerHTML=`<button class="card ${d.f?'a':''}" data-act="flip" data-n="${n}" aria-live="polite">${esc(d.f?c[1]:c[0])}<small>${d.f?'Answer · tap for the question':'Tap to see the answer'} · card ${d.i+1} of ${m.cards.length}</small></button>
+  <div class="row" style="margin-top:12px"><button class="btn" data-act="prev" data-n="${n}">Previous</button><button class="btn p" data-act="next" data-n="${n}">Next card</button><button class="btn" data-act="shuf" data-n="${n}">Shuffle</button></div>`;
+}
+function updTrackers(){
+  document.querySelectorAll('[id^="trc-"]').forEach(el=>{const p=el.id.slice(4);let c=0;const box=el.parentElement.previousElementSibling;const D=+(box&&box.dataset.days)||21;for(let d=0;d<D;d++)if(val(`tr-${p}-${d}`))c++;el.textContent=c+' of '+D+' days done'+(c===D?'. You did it!':'')});
+}
+
+/* ---------- home ---------- */
+function homeView(){
+  const doneN=Object.keys(S.done).length;
+  let stepsDone=0;MO.forEach(m=>m.steps.forEach((s,i)=>{if(val(`st-${m.n}-${i}`))stepsDone++}));
+  let qr=0;MO.forEach(m=>m.quiz.forEach((q,i)=>{const c=val(`qz-${m.n}-${i}`);if(c!==undefined&&+c===q[2])qr++}));
+  const next=(S.last&&!S.done[S.last])?S.last:(MO.find(m=>!S.done[m.n])||{n:1}).n;
+  ms.innerHTML=`<section class="hero band"><div class="wrap" style="max-width:1240px">
+   <h1>Seed to Harvest Workbook</h1>
+   <p class="big">You are a seed God built to grow, and your words, actions and thoughts are seeds you plant every day. These 12 modules teach you to read your harvest, check your soil, pull the weeds and plant and water what you want to grow.</p>
+   <p class="hv">“Be not deceived; God is not mocked: for whatsoever a man soweth, that shall he also reap.” <cite>Galatians 6:7 (KJV)</cite></p>
+   <div class="homepic"><div class="mapcard"><p class="small" style="margin:0 0 4px">Your path from seed to harvest: tap any station to open that module. Finished modules turn gold.</p><div class="fig" id="map" role="img" aria-label="Map of the 12 modules on a path from seed to harvest"></div>
+   <div class="legend">${PARTS.map((p,i)=>`<span><i style="background:${ZH[i]}"></i>Move ${i+1}: ${esc(p[0])}</span>`).join('')}</div></div>
+   <div class="side"><div class="stats"><div class="stat"><b>${doneN}/${NM}</b><span>modules complete</span></div><div class="stat"><b>${stepsDone}/${totalSteps}</b><span>action steps done</span></div><div class="stat"><b>${qr}/${totalQ}</b><span>quiz answers right</span></div></div>
+   <a class="pill solid" href="#s${next}" style="justify-content:center">${doneN?'Continue':'Begin'} with module ${next}: ${esc(MO[next-1].title)}</a>
+   <a class="pill" href="#daily" style="justify-content:center">Open today's routine</a></div></div>
+  </div></section>
+  <div class="band"><div class="wrap" style="max-width:1240px">
+   <section class="sec panel feature"><h2>The one practice not to skip: write the vision</h2><p class="lead">For your first 30 days, write at least 10 things you want every day, in the present tense, as if they're already true: “I am…”, “I have…”, “I earn…”, “My perfect person is in my life.” “Write the vision, and make it plain upon tables, that he may run that readeth it” (Habakkuk 2:2, KJV). This is where you choose your seed.</p><div class="row"><a class="btn p" href="#write">Write today's 10</a><span class="small">${(()=>{let c=0;for(let d=0;d<30;d++)if(val(`tr-w-0-${d}`))c++;return c?c+' of 30 days done':'Day 1 starts today'})()}</span></div></section>
+   <section class="sec dgrid"><div class="panel"><h2>How to work each module</h2><ol class="loop">
+   <li>Read the big idea and “why it matters” (2 minutes).</li><li>Study the pictures until you could sketch them from memory.</li><li>Read “What to know.” Every point is short on purpose.</li><li>Do the action steps within 24 hours. Small and done beats big and planned.</li><li>Flip the flashcards, then take the quiz.</li><li>Come back on day 1, 3, 7 and 21. The Review tab tracks it for you.</li></ol></div>
+   <div class="panel"><h2>What's inside</h2><ul class="loop">
+   <li>Write the vision: 10 present-tense wants a day for 30 days, with a writing page and a tracker.</li>
+   <li>A memory verse (King James Version) and a short prayer in every module, plus the Five Truths.</li>
+   <li>12 modules across the four moves: Realize, Recognize, Remove, Replace.</li>
+   <li>A picture for every module, plus the 12 lines to remember.</li>
+   <li>Action steps, a daily drill and reflection prompts in each module.</li>
+   <li>${MO.reduce((a,m)=>a+m.cards.length,0)} flashcards, ${totalQ} quiz questions, a mixed review quiz and a spaced-review schedule.</li>
+   <li>Working tools: the receipt, a body-signal map, a three-day word tally, the three-minute reset, a WOOP plan, a watering-partner plan and a 70-day tracker.</li></ul></div></section>
+   <section class="sec"><h2>The four moves at a glance</h2><div class="parts">${PARTS.map((p,i)=>`<div class="part"><h3><i style="background:${ZH[i]}"></i>Move ${i+1}: ${esc(p[0])}</h3><ol start="${p[1]}">${MO.slice(p[1]-1,p[2]).map(m=>`<li><a href="#s${m.n}">${esc(m.title)}</a>${S.done[m.n]?' ✓':''}</li>`).join('')}</ol></div>`).join('')}</div></section>
+   <section class="sec dgrid"><div class="panel"><h2>The Five Truths</h2><p class="small">Say them every morning.</p><ol class="loop truths"><li><b>“I'm a seed.”</b> God put the code inside me. <span class="tag">Psalm 139:14</span></li><li><b>“I sow seeds.”</b> My words, actions and thoughts grow. <span class="tag">Galatians 6:7-8; Proverbs 18:21</span></li><li><b>“I guard my soil.”</b> What I let in shapes what grows. <span class="tag">Proverbs 4:23</span></li><li><b>“I tend it daily.”</b> Water, light, pull weeds, protect. <span class="tag">Lamentations 3:22-23; Psalm 1:3</span></li><li><b>“I keep planting. My harvest is coming.”</b> <span class="tag">Galatians 6:9; Romans 8:28</span></li></ol>
+   <p><b>Then:</b> “With God, all things are possible. All things work together for my good. I'm becoming who God sees.” <span class="tag">Matthew 19:26; Romans 8:28-29</span></p></div>
+   <div class="panel"><h2>The whole program in one line</h2><p class="lead">Your harvest is a receipt for what you've sown. Read the harvest, check the soil, pull the weeds and plant and water every day. Give it about ten weeks.</p><div class="hook"><span>Daily declaration</span>Today it's my responsibility to plant. Rain or shine, I water. My harvest is coming.</div></div></section>
+  </div></div>`;
+  drawMap();
+}
+let mapRO=null;
+function drawMap(){
+  const box=document.getElementById('map');if(!box)return;
+  const draw=()=>{
+    const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+    const cols=W<520?3:(W<760?4:6),rows=Math.ceil(NM/cols);
+    const mx=Math.max(34,W*.07),mt=104,mb=34,dx=(W-2*mx)/(cols-1),dy=rows>1?(H-mt-mb)/(rows-1):0;
+    const r=Math.min(22,dx*.28);
+    const pos=i=>{const k=Math.floor(i/cols),p=i%cols;return [k%2===0?mx+p*dx:W-mx-p*dx,H-mb-k*dy,k]};
+    let g='';
+    for(let i=1;i<NM;i++){const a0=pos(i-1),b0=pos(i),col=ZH[partOf(i+1)];let d;
+      if(a0[2]===b0[2])d=`M${a0[0].toFixed(1)} ${a0[1].toFixed(1)}L${b0[0].toFixed(1)} ${b0[1].toFixed(1)}`;
+      else{const s=a0[2]%2===0?1:-1,bx=s*(mx-6)*1.3;d=`M${a0[0].toFixed(1)} ${a0[1].toFixed(1)}C${(a0[0]+bx).toFixed(1)} ${a0[1].toFixed(1)} ${(b0[0]+bx).toFixed(1)} ${b0[1].toFixed(1)} ${b0[0].toFixed(1)} ${b0[1].toFixed(1)}`}
+      g+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="${W<520?9:12}" stroke-linecap="round"/>`}
+    const L=pos(NM-1),fs=W<520?.85:1.1;
+    g+=`<path d="M${L[0].toFixed(1)} ${L[1].toFixed(1)}L${L[0].toFixed(1)} ${(L[1]-40).toFixed(1)}" stroke="${ZH[3]}" stroke-width="${W<520?9:12}" stroke-linecap="round"/>`;
+    g+=`<g transform="translate(${L[0].toFixed(1)} ${(L[1]-44).toFixed(1)}) scale(${fs})"><path d="M0 0 V-46" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round"/>${[[-50,0],[-42,1],[-34,0],[-26,1],[-18,0]].map(([y,side])=>`<ellipse cx="${side?5:-5}" cy="${y}" rx="4.5" ry="8" transform="rotate(${side?28:-28} ${side?5:-5} ${y})" fill="#D9A441" stroke="#8A5A2B" stroke-width="1"/>`).join('')}<ellipse cx="0" cy="-56" rx="4" ry="8" fill="#D9A441" stroke="#8A5A2B" stroke-width="1"/></g>`;
+    for(let i=0;i<NM;i++){const n=i+1,q=pos(i),ok=S.done[n],pi=partOf(n);
+      g+=`<a href="#s${n}" aria-label="Module ${n}: ${esc(MO[i].title)}"><circle class="st" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r.toFixed(1)}" fill="${ok?'#D9A441':'var(--bg)'}" stroke="${ZH[pi]}" stroke-width="3"><title>${n}. ${esc(MO[i].title)}</title></circle><text x="${q[0].toFixed(1)}" y="${(q[1]+4.5).toFixed(1)}" text-anchor="middle" fill="${ok?'#1c1c1c':'var(--ink)'}" style="stroke-width:0;pointer-events:none">${n}</text></a>`}
+    box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  };
+  if(mapRO)mapRO.disconnect();mapRO=new ResizeObserver(draw);mapRO.observe(box);draw();
+}
+
+/* ---------- laws ---------- */
+function lawsView(){
+  const rows=[];MO.forEach(m=>(m.laws||[]).forEach(l=>rows.push([l[0],l[1],m.n,m.title])));
+  ms.innerHTML=`<section class="hero band"><div class="wrap"><h1>The 12 lines and memory verses</h1><p class="big">One line and one verse per module. Say them out loud until they come to you without thinking. That's the new seed taking root.</p></div></section>
+  <div class="band"><div class="wrap"><div class="scroll"><table class="stack"><thead><tr><th>Line</th><th>What to say</th><th>Memory verse (KJV)</th><th>Module</th></tr></thead><tbody>${rows.map((r,i)=>{const v=MO[r[2]-1].verses[0];return `<tr><td><b>${i+1}. ${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><b>${esc(v[0])}</b><br>${esc(v[1])}</td><td><a href="#s${r[2]}">${r[2]}. ${esc(r[3])}</a></td></tr>`}).join('')}</tbody></table></div>
+  <p class="small" style="margin-top:14px">The four moves as a chant: Realize. Recognize. Remove. Replace. In the garden: read the harvest, check the soil, pull the weeds, plant and water.</p></div></div>`;
+}
+
+/* ---------- daily ---------- */
+const DAILY=[
+["Morning",[["Say the daily declaration and the Five Truths","home"],["Write at least 10 wants in the present tense (days 1 to 30, then keep going)","write"],["Read this week's memory verse out loud","laws"],["Three slow breaths, out longer than in, before you reach for the phone",6],["First 30 minutes: an input you chose, not the scroll",5],["Say your bridge statement once",9],["Read your if-then plan for today's hard moment",10]]],
+["Through the day",[["Three body checks: what's my body doing right now?",3],["Catch one old word and swap it",4],["At the cue, run your if-then plan",10],["When upset: settle, then rewrite the story",6],["Use the switch sentence once",7]]],
+["Evening",[["Read today's receipt: one result, one habit",1],["Write one proof for your bridge",9],["When the replay starts: “I'm done paying for this”",8],["Tick the 70-day tracker",12]]]];
+const WEEKLY=[["Send your watering partner the one-line check-in",11],["Reread your receipt and adjust one cue",12],["Input audit: remove one drain",5],["Every 4 weeks: re-rate your six areas",1]];
+function dailyView(){
+  const d=today();let tot=0,dn=0;
+  const blk=DAILY.map((b,bi)=>`<div class="panel"><h2>${esc(b[0])}</h2><ul class="checks">${b[1].map((it,i)=>{const k=`dl-${d}-${bi}-${i}`;tot++;if(val(k))dn++;return `<li><label><input type="checkbox" data-k="${k}" ${val(k)?'checked':''}><span>${esc(it[0])} <a class="tag" href="${typeof it[1]==='string'?'#'+it[1]:'#s'+it[1]}">${typeof it[1]==='string'?(it[1]==='write'?'write the vision':it[1]==='laws'?'memory verses':'start here'):'module '+it[1]}</a></span></label></li>`}).join('')}</ul></div>`).join('');
+  const wk=`<div class="panel"><h2>Weekly and beyond</h2><ul class="checks">${WEEKLY.map((it,i)=>{const k=`wk-${i}`;return `<li><label><input type="checkbox" data-k="${k}" ${val(k)?'checked':''}><span>${esc(it[0])} <a class="tag" href="${typeof it[1]==='string'?'#'+it[1]:'#s'+it[1]}">${typeof it[1]==='string'?(it[1]==='write'?'write the vision':it[1]==='laws'?'memory verses':'start here'):'module '+it[1]}</a></span></label></li>`}).join('')}</ul><button class="btn" data-act="wkreset" style="margin-top:12px">Clear for a new week</button></div>`;
+  ms.innerHTML=`<section class="hero band"><div class="wrap"><h1>Your daily watering routine</h1><p class="big">Rain or shine, the farmer still waters. Every daily practice from the 12 modules in one checklist. Today: ${nice(d)}. Ticks reset each day on their own.</p><div class="meta"><span class="pill okd">${dn} of ${tot} done today</span></div></div></section>
+  <div class="band"><div class="wrap"><p class="lead">Start small: pick one or two items per block for the first two weeks, then add more. New habits take about 66 days on average, so give each one about ten weeks.</p><div class="dgrid">${blk}${wk}</div></div></div>`;
+}
+
+/* ---------- plan ---------- */
+const PLAN=[
+["Week 1 · Read the receipt",[1,2],["Start the 30-day daily write: 10 present-tense wants every day","Do the receipt on one result you're tired of","Write its cue, routine and reward","Rate your six areas"]],
+["Week 2 · Catch the old code",[3,4],["Daily write: days 8 to 14","Fill in your early-warning map","Run the three-day word tally","Use one swap out loud every day"]],
+["Week 3 · Clean up your inputs",[5],["Daily write: days 15 to 21","Remove one draining input","Write out your first 30 minutes and do it","Spend time with one person who builds you up"]],
+["Week 4 · Settle, then rewrite",[6],["Daily write: days 22 to 30, then keep going","Three-breath reset twice a day","Rewrite one old story after settling","Settle before every hard conversation"]],
+["Week 5 · Own the next move",[7],["Say the switch sentence daily","Sort one problem into mine, influence and not mine","Take one move on what's yours"]],
+["Week 6 · Drop the grudge",[8],["Name the one grudge","Write the unsent letter","Start the 30-day no-retelling rule"]],
+["Week 7 · Build the bridge",[9],["Write two bridge statements","Say one at your cue every day","Log one proof a day"]],
+["Week 8 · Rehearse the hard moment",[10],["Fill in your WOOP plan","Rehearse the scene for 2 minutes each morning","Take one move within 24 hours"]],
+["Week 9 · Get a watering partner",[11],["Ask your watering partner, word for word","Send your first Friday check-in","Be a watering partner for someone else"]],
+["Week 10 · Harvest season",[12],["Look back at your 70-day tracker","Re-rate your six areas and compare with week 1","Pick the next receipt to change"]]];
+function planView(){
+  ms.innerHTML=`<section class="hero band"><div class="wrap"><h1>10-week action plan</h1><p class="big">One or two modules a week, learned and done. By week 10 all four moves are part of your routine, and your first new habit is close to running on its own.</p></div></section>
+  <div class="band"><div class="wrap"><div class="dgrid">${PLAN.map((w,wi)=>`<div class="panel"><h3>${esc(w[0])}</h3><p class="small">Modules: ${w[1].map(n=>`<a href="#s${n}">${n}. ${esc(MO[n-1].title)}</a>`).join(' · ')}</p><ul class="checks">${w[2].map((x,i)=>{const k=`pl-${wi}-${i}`;return `<li><label><input type="checkbox" data-k="${k}" ${val(k)?'checked':''}><span>${esc(x)}</span></label></li>`}).join('')}</ul></div>`).join('')}</div>
+  <div class="panel" style="margin-top:18px"><h2>After week 10</h2><p>Keep the daily routine, keep your Friday check-in, and run the four moves on your next receipt. Each round gets faster.</p></div></div></div>`;
+}
+
+/* ---------- review ---------- */
+let mix=[];
+function newMix(){const pool=[];const ds=Object.keys(S.done).map(Number);const src=ds.length>=3?MO.filter(m=>S.done[m.n]):MO;src.forEach(m=>m.quiz.forEach((q,i)=>pool.push([m.n,i])));for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}mix=pool.slice(0,10).map(x=>({n:x[0],i:x[1],a:null}))}
+function reviewView(){
+  if(!mix.length)newMix();
+  const t=today(),IV=[1,3,7,21];
+  const rows=Object.keys(S.done).map(Number).sort((a,b)=>a-b).map(n=>{const c=S.rev[n]||0;const due=c<4?addDays(S.done[n],IV[c]):null;const isDue=due&&pdate(due)<=pdate(t);return `<tr><td><a href="#s${n}">${n}. ${esc(MO[n-1].title)}</a></td><td>${nice(S.done[n])}</td><td>${c}/4</td><td>${due?`<span class="${isDue?'due':''}">${isDue?'Due now':nice(due)}</span>`:'Mastered'}</td><td>${due?`<button class="btn" data-act="rev" data-n="${n}">I reviewed it</button>`:''}</td></tr>`}).join('');
+  const sc=mix.filter(x=>x.a!==null&&+x.a===MO[x.n-1].quiz[x.i][2]).length,an=mix.filter(x=>x.a!==null).length;
+  ms.innerHTML=`<section class="hero band"><div class="wrap"><h1>Review & mixed quiz</h1><p class="big">Spaced review on day 1, 3, 7 and 21 after you finish a module, plus a shuffled quiz that mixes modules.</p></div></section>
+  <div class="band"><div class="wrap">
+  <section class="sec"><h2>Your review schedule</h2>${rows?`<div class="scroll"><table class="stack"><thead><tr><th>Module</th><th>Completed</th><th>Reviews</th><th>Next review</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p class="small">To review: reread the big idea, look at the pictures, flip the flashcards, then tap “I reviewed it.”</p>`:'<p class="lead">Mark a module complete and it appears here with its review dates.</p>'}</section>
+  <section class="sec"><h2>Mixed quiz: ${sc} right out of ${an} answered</h2><p class="small">${Object.keys(S.done).length>=3?'Drawn from the modules you have completed.':'Drawn from all 12 modules. After you complete 3 modules, it uses only those.'}</p>${mix.map((x,j)=>{const q=MO[x.n-1].quiz[x.i];return `<div><p class="tag">Module ${x.n}: ${esc(MO[x.n-1].title)}</p>${quizHTML(q,'mx-'+j,x.a)}</div>`}).join('')}<button class="btn p" data-act="newmix">New set of 10</button></section>
+  </div></div>`;
+}
+
+/* ---------- notes ---------- */
+function notesText(){
+  let out='SEED TO HARVEST WORKBOOK: MY NOTES\n\n';
+  const wd=wrDays();if(wd.length)out+='=== Write the Vision: The 30-Day Daily Write ===\n\n'+wd.map(wrText).join('\n\n')+'\n\n';
+  MO.forEach(m=>{let blk='';
+    m.reflect.forEach((r,i)=>{const x=val(`rf-${m.n}-${i}`);if(x)blk+=`Q: ${r}\nA: ${x}\n\n`});
+    m.visuals.forEach((v,vi)=>{
+      if(v.t==='rate'){blk+=v.title+'\n'+v.items.map((x,i)=>`  ${x}: ${val(`rt-${m.n}-${vi}-${i}`)??5}/10`).join('\n')+'\n\n'}
+      if(v.t==='worksheet'){v.fields.forEach((f,i)=>{const x=val(`ws-${m.n}-${vi}-${i}`);if(x)blk+=`${f}\n${x}\n\n`})}
+      if(v.t==='timedq'){v.items.forEach((q,i)=>{const x=val(`tq-${m.n}-${vi}-${i}`);if(x)blk+=`${q[0]}\n${x}\n\n`})}
+      if(v.t==='tally'){const rows=v.words.map((w,wi)=>`  ${w}: `+Array.from({length:v.days},(_,d)=>+(val(`ty-${m.n}-${vi}-${wi}-${d}`)||0)).join(', ')).join('\n');if(/[1-9]/.test(rows))blk+=v.title+' (by day)\n'+rows+'\n\n'}
+      if(v.t==='tracker'){let c=0;for(let d=0;d<v.days;d++)if(val(`tr-${m.n}-${vi}-${d}`))c++;if(c)blk+=`${v.title}: ${c} of ${v.days} days\n\n`}
+      if(v.t==='mindstorm'){const q=val(`ms-${m.n}-${vi}-q`);const ids=Array.from({length:20},(_,i)=>val(`ms-${m.n}-${vi}-${i}`)).filter(Boolean);if(q||ids.length)blk+=`Mindstorm: ${q||''}\n`+ids.map((x,i)=>`  ${i+1}. ${x}`).join('\n')+'\n\n'}
+    });
+    if(blk)out+=`=== Module ${m.n}: ${m.title} ===\n\n`+blk});
+  return out;
+}
+function notesView(){
+  const t=notesText();
+  ms.innerHTML=`<section class="hero band"><div class="wrap"><h1>My notes & answers</h1><p class="big">Everything you've written in the reflections, ratings, worksheets and tallies, in one place to copy into your journal, Notion or a doc.</p></div></section>
+  <div class="band"><div class="wrap"><div class="row" style="margin-bottom:12px"><button class="btn p" data-act="copynotes">Copy all my notes</button><span class="small" id="cpmsg"></span></div><textarea id="alln" readonly style="min-height:60vh;font-size:15px"></textarea>
+  <p class="small">Your notes are saved in this browser on this device only. Copy them out regularly so you don't lose them.</p></div></div>`;
+  document.getElementById('alln').value=t;
+}
+
+
+/* ---------- 30-day daily write ---------- */
+const WR_EX=[["Finances","I earn $500,000 a year in residual income."],["Finances","I have a business that runs without me for a week at a time."],["Finances","I give generously, and every bill is paid on time."],["Family","My perfect person is in my life, and we bring out the best in each other."],["Family","I have dinner with my family four nights a week."],["Health","I am strong, rested and walking 10,000 steps a day."],["Health","I am calm, and I start every morning with quiet time."],["Faith","I spend time with God every morning before my phone."],["Faith","I use my gifts to serve people every day."],["Faith","I am becoming who God sees when He looks at me."]];
+const WR_VS=[["Habakkuk 2:2-3","And the LORD answered me, and said, Write the vision, and make it plain upon tables, that he may run that readeth it. For the vision is yet for an appointed time, but at the end it shall speak, and not lie: though it tarry, wait for it; because it will surely come, it will not tarry."],["Mark 11:24","Therefore I say unto you, What things soever ye desire, when ye pray, believe that ye receive them, and ye shall have them."],["Hebrews 11:1","Now faith is the substance of things hoped for, the evidence of things not seen."]];
+const WR_WHY=[["Write the vision","God told Habakkuk to write the vision and make it plain, so the one who reads it can run with it. Writing your wants every day is choosing your seed on purpose."],["Faith speaks in the present","Jesus said to believe that you receive when you pray (Mark 11:24), and Scripture describes God as one who “calleth those things which be not as though they were” (Romans 4:17). Writing “I am” and “I have” is faith speaking before the harvest shows up."],["You can't install code you haven't written","Every module helps you clear out old code. This is where you write the new code. If you don't decide what you want, the old program keeps deciding for you."],["Present tense talks to your autopilot","“I am,” “I have” and “I earn” describe who you are now, not someday. “Someday” keeps a want in the future. The present tense brings it into today, where your habits live."],["Every day, from scratch","Repetition installed the old program, and repetition installs the new one. Writing the list fresh each day, without copying yesterday's, makes you choose it again."],["This is how it comes to you","What you write every morning becomes what you notice all day. The opportunity, the person or the conversation you would have walked past starts to stand out. And because your wants are fresh in your mind, you act when it shows up. Writing points you at it. Noticing it and acting on it bring it in."],["Why 30 days","Thirty days is seedling season: new seeds need water every day. Keep going past day 30, and by about ten weeks the roots hold on their own (Module 12). Though it tarry, wait for it (Habakkuk 2:3)."]];
+const WR_HOW=["Write at least 10, every day, for 30 days in a row.","Start each one with “I am,” “I have,” “I earn” or “My…”.","Write it as already true: “I earn,” not “I will earn.”","Make it positive: “I am strong and fit,” not “I'm not overweight.”","Make it specific: numbers, names and dates where you can.","Make it about you: what you are, have and do, not about changing someone else.","Read the list out loud once, then do one thing today toward one of them.","If a line makes you think “that's not true,” add a date (“by December 2027”) or write a bridge next to it (Module 9). Then keep writing it."];
+function wrCount(d){let c=0;for(let i=0;i<10;i++)if((val(`wr-${d}-${i}`)||'').trim())c++;return c}
+function wrDays(){const ds=new Set();Object.keys(S.v).forEach(k=>{const m=/^wr-(\d{4}-\d\d-\d\d)-\d+$/.exec(k);if(m&&(S.v[k]||'').trim())ds.add(m[1])});return [...ds].sort().reverse()}
+function wrText(d){return `My 10 for ${d}\n`+Array.from({length:10},(_,i)=>val(`wr-${d}-${i}`)).filter(x=>x&&x.trim()).map((x,i)=>`${i+1}. ${x}`).join('\n')}
+function writeView(){
+  const d=today(),c=wrCount(d),past=wrDays().filter(x=>x!==d);
+  ms.innerHTML=`<section class="hero band"><div class="wrap"><p class="lab">The practice not to skip</p><h1>Write the Vision: The 30-Day Daily Write</h1><p class="big">For your first 30 days, write at least 10 things you want every day, in the present tense, as if they're already true. “I am…” “I have…” “I earn…” “My perfect person is in my life.”</p></div></section>
+  <div class="band"><div class="wrap">
+  <section class="sec word"><h2>What the Word says</h2><div class="verses">${WR_VS.map(v=>`<blockquote class="vs"><p>${esc(v[1])}</p><cite>${esc(v[0])} (KJV)</cite></blockquote>`).join('')}</div></section>
+  <section class="sec"><h2>Why it matters so much</h2><div class="dgrid wrwhy">${WR_WHY.map((x,i)=>`<div class="panel${i===3?' feature':''}"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')}</div></section>
+  <section class="sec panel"><h2>How to write your 10</h2><ol class="loop">${WR_HOW.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>
+  <section class="sec"><h2>Examples across your four fields</h2><p class="small">Start with the harvest. Write at least two wants for each field: Health, Finances, Family and Faith.</p><div class="v-cards">${WR_EX.map(x=>`<div class="vc"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div><p class="small">These show the format. Write your own, in your own words. They're examples, not promises.</p></section>
+  <section class="sec panel feature"><h2>Today's 10 <span class="tag">${esc(d)}</span></h2>
+   <div class="wr">${Array.from({length:10},(_,i)=>{const k=`wr-${d}-${i}`;return `<label for="${k}"><span>${i+1}.</span><input type="text" id="${k}" data-k="${k}" value="${esc(val(k)||'')}" placeholder="${i===0?'I am…':i===1?'I have…':i===2?'I earn…':i===3?'My…':''}" autocomplete="off"></label>`}).join('')}</div>
+   <div class="row" style="margin-top:12px"><span class="small" id="wrc">${c} of 10 written today${c>=10?'. Tick today on the tracker below.':''}</span><button class="btn p" data-act="copywr" data-d="${d}">Copy today's list</button></div>
+   <p class="small">Write them fresh each day, without copying yesterday's list. Then read them out loud once and do one thing toward one of them.</p></section>
+  <section class="sec panel"><h2>Your 30 days</h2><p class="small">Tick a day once all 10 are written.</p>${V.tracker({days:30},'w',0)}</section>
+  ${past.length?`<section class="sec"><h2>Past lists</h2>${past.map(x=>`<details class="panel" style="margin-bottom:10px"><summary><b>${esc(x)}</b> · ${wrCount(x)} written</summary><ol>${Array.from({length:10},(_,i)=>val(`wr-${x}-${i}`)).filter(y=>y&&y.trim()).map(y=>`<li>${esc(y)}</li>`).join('')}</ol></details>`).join('')}</section>`:''}
+  <section class="sec"><div class="hook"><span>Line to remember</span>Write the vision. Say it as true. Plant one seed today.</div></section>
+  </div></div>`;
+  updTrackers();
+}
+
+/* ---------- router & events ---------- */
+function route(){
+  if(!UID){showAuth('in');return}
+  const h=(location.hash||'#home').slice(1);
+  if(h==='coach'&&IS_COACH){document.getElementById('drawer').classList.remove('on');coachView();setRail('coach');window.scrollTo(0,0);return}
+  if(/^client-[0-9a-f-]{36}$/.test(h)&&IS_COACH){document.getElementById('drawer').classList.remove('on');clientView(h.slice(7));setRail(h);window.scrollTo(0,0);return}
+  document.getElementById('drawer').classList.remove('on');
+  if(/^s\d+$/.test(h)&&+h.slice(1)>=1&&+h.slice(1)<=NM){modView(+h.slice(1))}
+  else if(h==='laws')lawsView();else if(h==='daily')dailyView();else if(h==='plan')planView();else if(h==='review')reviewView();else if(h==='notes')notesView();else if(h==='write')writeView();else homeView();
+  setRail(/^s\d+$/.test(h)||['laws','daily','plan','review','notes','write'].includes(h)?h:'home');
+  window.scrollTo(0,0);
+}
+async function copy(txt,btn){let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+  if(btn){const o=btn.textContent;btn.textContent=ok?'Copied':'Select the text and copy it';setTimeout(()=>btn.textContent=o,1800)}}
+let tmr=null;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,n=+b.dataset.n;
+  if(a==='menu'){document.getElementById('drawer').classList.add('on');return}
+  if(a==='done'){if(S.done[n]){delete S.done[n];delete S.rev[n]}else S.done[n]=today();save();modView(n);setRail('s'+n);return}
+  if(a==='flip'){deck[n].f=!deck[n].f;drawDeck(n);return}
+  if(a==='next'||a==='prev'){const L=MO[n-1].cards.length;deck[n].i=(deck[n].i+(a==='next'?1:L-1))%L;deck[n].f=false;drawDeck(n);return}
+  if(a==='shuf'){deck[n].i=Math.floor(Math.random()*MO[n-1].cards.length);deck[n].f=false;drawDeck(n);return}
+  if(a==='ans'){const k=b.dataset.k,i=+b.dataset.i;
+    if(k.startsWith('mx-')){mix[+k.slice(3)].a=i;reviewView();return}
+    S.v[k]=i;save();const box=b.closest('.q');const [_,mn,qi]=k.split('-');box.outerHTML=quizHTML(MO[+mn-1].quiz[+qi],k,i);return}
+  if(a==='newmix'){newMix();reviewView();return}
+  if(a==='rev'){S.rev[n]=(S.rev[n]||0)+1;save();reviewView();return}
+  if(a==='trreset'){const p=b.dataset.p,D=+b.dataset.d||21;for(let d=0;d<D;d++)delete S.v[p+d];save();document.querySelectorAll(`[data-k^="${p}"]`).forEach(x=>x.checked=false);updTrackers();return}
+  if(a==='tally'){const k=b.dataset.k;const c=(+(S.v[k]||0))+1;S.v[k]=c;save();b.textContent=c;b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/: \d+\./,': '+c+'.'));return}
+  if(a==='tyreset'){const p=b.dataset.p;Object.keys(S.v).forEach(k=>{if(k.startsWith(p))delete S.v[k]});save();document.querySelectorAll(`[data-k^="${p}"]`).forEach(x=>{x.textContent='0';x.setAttribute('aria-label',x.getAttribute('aria-label').replace(/: \d+\./,': 0.'))});return}
+  if(a==='wkreset'){WEEKLY.forEach((_,i)=>delete S.v['wk-'+i]);save();dailyView();return}
+  if(a==='timer'){const s0=+b.dataset.sec;if(tmr){clearInterval(tmr.id);tmr.b.textContent='Start '+tmr.s+'s';if(tmr.b===b){tmr=null;return}}let s=s0;b.textContent=s+'s left';const ta=b.closest('.qq').querySelector('textarea');ta&&ta.focus();
+    tmr={b,s:s0,id:setInterval(()=>{s--;if(s<=0){clearInterval(tmr.id);b.textContent='Time! Restart';tmr=null}else b.textContent=s+'s left'},1000)};return}
+  if(a==='copyws'){const p=b.dataset.p,c=+b.dataset.n;const m=MO.find(x=>p.startsWith(`ws-${x.n}-`));const v=m.visuals.find(x=>x.t==='worksheet');copy(v.fields.map((f,i)=>f+'\n'+(val(p+i)||'')).join('\n\n'),b);return}
+  if(a==='copyms'){const p=b.dataset.p;copy((val(p+'q')||'')+'\n'+Array.from({length:20},(_,i)=>`${i+1}. ${val(p+i)||''}`).join('\n'),b);return}
+  if(a==='clearms'){const p=b.dataset.p;delete S.v[p+'q'];for(let i=0;i<20;i++)delete S.v[p+i];save();document.querySelectorAll(`[data-k^="${p}"]`).forEach(x=>x.value='');return}
+  if(a==='copynotes'){copy(notesText(),b);return}
+  if(a==='copywr'){copy(wrText(b.dataset.d),b);return}
+});
+document.addEventListener('input',e=>{
+  const el=e.target;const k=el.dataset&&el.dataset.k;if(!k)return;
+  if(el.type==='checkbox'){if(el.checked)S.v[k]=true;else delete S.v[k]}else S.v[k]=el.value;
+  save();
+  if(el.type==='range'){const o=document.getElementById('o-'+k);if(o)o.textContent=el.value;const box=el.closest('[data-rate]');if(box){const vs=[...box.querySelectorAll('input')].map(x=>+x.value);const av=document.getElementById('avg-'+box.dataset.rate);if(av)av.textContent=(vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(1)}}
+  if(k.startsWith('tr-'))updTrackers();
+  if(k.startsWith('wr-')){const el2=document.getElementById('wrc');if(el2){const c=wrCount(today());el2.textContent=c+' of 10 written today'+(c>=10?'. Tick today on the tracker below.':'')}}
+  if(k.startsWith('st-')||k.startsWith('dl-')){}
+});
+document.getElementById('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')e.currentTarget.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('drawer').classList.remove('on')});
+
+/* ---------- accounts, saving and the coach dashboard ---------- */
+const SB_URL='https://lyprngzjktuxnzofhvex.supabase.co',SB_KEY='sb_publishable_VgqFoSFl8RK5M0yI3wxilw_rN_PHsQ5';
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}}):null;
+let syncT=null,syncing=false,dirty=false;
+function setStatus(t,bad){SYNC=t;document.querySelectorAll('.syncst').forEach(e=>{e.textContent=t;e.classList.toggle('bad',!!bad)})}
+function summarize(st){const v=st.v||{};let steps=0,qr=0,qa=0,ticks=0,runway=0;const days=new Set();
+  for(const k in v){if(k.startsWith('st-')&&v[k])steps++;if(k.startsWith('tr-w-0-')&&v[k])ticks++;if(k.startsWith('tr-12-1-')&&v[k])runway++;const mm=/^wr-(\d{4}-\d\d-\d\d)-\d+$/.exec(k);if(mm&&String(v[k]).trim())days.add(mm[1])}
+  MO.forEach(m=>m.quiz.forEach((q,i)=>{const c=v[`qz-${m.n}-${i}`];if(c!==undefined){qa++;if(+c===q[2])qr++}}));
+  return {modules_done:Object.keys(st.done||{}).length,steps_done:steps,quiz_right:qr,quiz_answered:qa,write_days:days.size,tracker_days:ticks,runway_days:runway}}
+function queueSync(){if(!UID||!sb)return;dirty=true;setStatus('Saving…');clearTimeout(syncT);syncT=setTimeout(doSync,1200)}
+async function doSync(){if(!UID)return;if(syncing){clearTimeout(syncT);syncT=setTimeout(doSync,800);return}if(!dirty)return;
+  syncing=true;dirty=false;const now=new Date().toISOString();
+  const {error}=await sb.from('s2h_state').upsert({user_id:UID,state:S,...summarize(S),last_active:now,updated_at:now});
+  syncing=false;
+  if(error){dirty=true;setStatus('Not saved yet. Check your connection.',true);clearTimeout(syncT);syncT=setTimeout(doSync,8000)}else if(!dirty)setStatus('Saved to your account')}
+window.addEventListener('beforeunload',e=>{if(dirty||syncing){e.preventDefault();e.returnValue=''}});
+
+function showAuth(mode,msg){
+  document.body.classList.add('out');document.getElementById('drawer').classList.remove('on');
+  const notice=`<p class="small">Your coach, Julius Fellows, MS, LPC, can see your progress and everything you write in this workbook, so don't include anything you wouldn't want your coach to read. This is coaching, and coaching is not therapy.</p>`;
+  const signin=`<form class="panel authf" data-form="in"><h2>Sign in</h2>
+    <label class="fl" for="ai-e"><b>Email</b><input id="ai-e" type="email" autocomplete="email" required></label>
+    <label class="fl" for="ai-p"><b>Password</b><input id="ai-p" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="aerr" role="alert">${esc(msg||'')}</p>
+    <div class="row"><button class="btn p" type="submit">Sign in</button><button class="btn" type="button" data-act="authmode" data-m="up">New here? Create your account</button></div>
+    <p class="small">Forgot your password? Message your coach, and they'll reset it for you.</p></form>`;
+  const signup=`<form class="panel authf" data-form="up"><h2>Create your account</h2>
+    <label class="fl" for="au-n"><b>Your name</b><input id="au-n" type="text" autocomplete="name" required maxlength="80"></label>
+    <label class="fl" for="au-e"><b>Email</b><input id="au-e" type="email" autocomplete="email" required></label>
+    <label class="fl" for="au-p"><b>Password (at least 8 characters)</b><input id="au-p" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label class="fl" for="au-c"><b>Access code from your coach</b><input id="au-c" type="text" autocomplete="off" required></label>
+    <label class="ck"><input type="checkbox" id="au-ok" required><span>I understand my coach can see my progress and what I write here.</span></label>
+    <p class="err" id="aerr" role="alert">${esc(msg||'')}</p>
+    <div class="row"><button class="btn p" type="submit">Create my workbook</button><button class="btn" type="button" data-act="authmode" data-m="in">I already have an account</button></div></form>`;
+  ms.innerHTML=`<section class="hero band"><div class="wrap"><h1>Seed to Harvest Workbook</h1><p class="big">You are a seed God built to grow. Sign in to open your own workbook. Your progress saves to your account, so you can pick up on any device.</p><p class="hv">“Be not deceived; God is not mocked: for whatsoever a man soweth, that shall he also reap.” <cite>Galatians 6:7 (KJV)</cite></p></div></section>
+  <div class="band"><div class="wrap" style="max-width:640px">${sb?(mode==='up'?signup:signin)+notice:'<p class="err">The sign-in service could not load. Check your connection and refresh the page.</p>'}</div></div>`;
+}
+async function startUser(u){
+  UID=u.id;K=K0+'-'+UID;
+  let local=null;try{const r=localStorage.getItem(K);if(r)local=JSON.parse(r)}catch(e){}
+  const {data,error}=await sb.from('s2h_state').select('state').eq('user_id',UID).maybeSingle();
+  if(data&&data.state&&Object.keys(data.state).length)S=Object.assign({v:{},done:{},rev:{},last:0},data.state);
+  else if(local){S=Object.assign({v:{},done:{},rev:{},last:0},local);dirty=true}
+  else{try{const r=localStorage.getItem(K0);if(r)S=Object.assign({v:{},done:{},rev:{},last:0},JSON.parse(r))}catch(e){}dirty=true}
+  const p=await sb.from('s2h_profiles').select('full_name,email').eq('id',UID).maybeSingle();
+  if(!p.error&&!p.data){UID=null;await sb.auth.signOut();showAuth('up','This login isn\u2019t set up for the workbook yet. Create your workbook with the access code from your coach, using the same email and password.');return}
+  ME={name:(p.data&&p.data.full_name)||'',email:(p.data&&p.data.email)||u.email||''};
+  const c=await sb.rpc('s2h_is_coach');IS_COACH=c.data===true;
+  document.body.classList.remove('out');
+  setStatus(error?'Working offline. Changes save on this device for now.':'Saved to your account',!!error);
+  if(dirty)doSync();
+  route();
+}
+document.addEventListener('submit',async e=>{
+  const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();
+  const err=document.getElementById('aerr');const btn=f.querySelector('button[type=submit]');const set=t=>{err.textContent=t};
+  btn.disabled=true;set('');
+  try{
+    if(f.dataset.form==='in'){
+      const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById('ai-e').value.trim(),password:document.getElementById('ai-p').value});
+      if(error){set('That email and password didn’t match. Try again, or ask your coach to reset your password.');return}
+      await startUser(data.user);
+    }else{
+      const body={name:document.getElementById('au-n').value,email:document.getElementById('au-e').value,password:document.getElementById('au-p').value,code:document.getElementById('au-c').value};
+      const {data,error}=await sb.functions.invoke('s2h-signup',{body});
+      let msg=data&&data.error;
+      if(error&&!msg){try{const j=await error.context.json();msg=j.error}catch(x){msg='Something went wrong. Try again.'}}
+      if(msg){set(msg);return}
+      const r=await sb.auth.signInWithPassword({email:body.email.trim().toLowerCase(),password:body.password});
+      if(r.error){set('Your account is ready. Sign in to continue.');showAuth('in','Your account is ready. Sign in to continue.');return}
+      location.hash='write';await startUser(r.data.user);
+    }
+  }finally{btn.disabled=false}
+});
+
+async function coachInvoke(body){const {data,error}=await sb.functions.invoke('s2h-coach',{body});if(error){let m='Something went wrong.';try{m=(await error.context.json()).error||m}catch(x){}return {error:m}}return data||{}}
+const ago=t=>{if(!t)return 'never';const d=(Date.now()-new Date(t).getTime())/864e5;return d<1?'today':d<2?'yesterday':Math.floor(d)+' days ago'};
+async function coachView(){
+  ms.innerHTML=`<section class="hero band"><div class="wrap"><h1>Coach dashboard</h1><p class="big">Every client's progress in one place. Only you can see this page.</p></div></section><div class="band"><div class="wrap" id="cd"><p>Loading clients…</p></div></div>`;
+  const [pr,st,cfg]=await Promise.all([sb.from('s2h_profiles').select('id,full_name,email,created_at'),sb.from('s2h_state').select('user_id,modules_done,steps_done,quiz_right,quiz_answered,write_days,tracker_days,runway_days,last_active'),coachInvoke({action:'get_code'})]);
+  const cd=document.getElementById('cd');if(!cd)return;
+  if(pr.error||st.error){cd.innerHTML='<p class="err">Couldn’t load your clients. Refresh to try again.</p>';return}
+  const by=Object.fromEntries(st.data.map(r=>[r.user_id,r]));
+  const rows=pr.data.filter(p=>p.id!==UID).map(p=>Object.assign({},p,by[p.id]||{})).sort((a,b)=>String(b.last_active||'').localeCompare(String(a.last_active||'')));
+  const wk=rows.filter(r=>r.last_active&&(Date.now()-new Date(r.last_active))<7*864e5).length;
+  const avg=rows.length?(rows.reduce((a,r)=>a+(r.modules_done||0),0)/rows.length).toFixed(1):'0';
+  const v30=rows.filter(r=>(r.write_days||0)>=30).length;
+  const code=cfg.code||'';
+  const invite=`Here's your Seed to Harvest Workbook: ${location.origin+location.pathname}\nCreate your account with this access code: ${code}\nStart with "Write the Vision" and do it every day for 30 days.`;
+  cd.innerHTML=`<div class="stats" style="margin-bottom:18px"><div class="stat dk"><b>${rows.length}</b><span>clients</span></div><div class="stat dk"><b>${wk}</b><span>active in the last 7 days</span></div><div class="stat dk"><b>${avg}</b><span>modules done, on average</span></div><div class="stat dk"><b>${v30}</b><span>finished 30 days of Write the Vision</span></div></div>
+  ${rows.length?`<div class="scroll"><table class="stack coach"><thead><tr><th>Client</th><th>Modules</th><th>Write the vision</th><th>Steps</th><th>Quiz</th><th>Last active</th></tr></thead><tbody>${rows.map(r=>`<tr><td><a href="#client-${esc(r.id)}"><b>${esc(r.full_name||'(no name)')}</b></a><br><span class="small">${esc(r.email)}</span></td><td><div class="mini"><i style="width:${Math.round((r.modules_done||0)/NM*100)}%"></i></div>${r.modules_done||0} of ${NM}</td><td>${r.write_days||0} day${(r.write_days||0)===1?'':'s'} written · ${r.tracker_days||0} of 30 ticked</td><td>${r.steps_done||0} of ${totalSteps}</td><td>${r.quiz_right||0} right of ${r.quiz_answered||0}</td><td>${esc(ago(r.last_active))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="panel"><p class="lead">No clients yet. Send someone the invite below, and they’ll show up here as soon as they create an account.</p></div>'}
+  <div class="dgrid" style="margin-top:20px"><div class="panel"><h2>Invite a client</h2><p>Send this message. Anyone with the link and the access code can create an account and will show up on this page.</p><textarea id="inv" readonly style="min-height:110px">${esc(invite)}</textarea><button class="btn p" data-act="copytxt" data-t="inv">Copy the invite</button></div>
+  <div class="panel"><h2>Access code</h2><p>Current code: <b id="curcode">${esc(code||'(not set)')}</b></p><label class="fl" for="newcode"><b>New code (letters and numbers, 4 to 24)</b><input id="newcode" type="text" autocomplete="off"></label><div class="row"><button class="btn" data-act="setcode">Change the code</button><span class="small" id="codemsg" role="status"></span></div><p class="small">Changing it doesn't affect existing clients. It only changes what new clients type.</p></div></div>`;
+}
+async function clientView(id){
+  ms.innerHTML=`<section class="hero band"><div class="wrap"><p class="lab"><a href="#coach" style="color:inherit">← Coach dashboard</a></p><h1 id="cn">Client</h1><p class="big" id="ce"></p></div></section><div class="band"><div class="wrap" id="cv"><p>Loading…</p></div></div>`;
+  const [p,s]=await Promise.all([sb.from('s2h_profiles').select('id,full_name,email,created_at').eq('id',id).maybeSingle(),sb.from('s2h_state').select('state,last_active').eq('user_id',id).maybeSingle()]);
+  const cv=document.getElementById('cv');if(!cv)return;
+  if(p.error||!p.data){cv.innerHTML='<p class="err">Couldn’t load this client.</p>';return}
+  document.getElementById('cn').textContent=p.data.full_name||'(no name)';
+  document.getElementById('ce').textContent=`${p.data.email} · joined ${new Date(p.data.created_at).toLocaleDateString()} · last active ${ago(s.data&&s.data.last_active)}`;
+  const st=Object.assign({v:{},done:{},rev:{},last:0},(s.data&&s.data.state)||{});
+  const keep=S;S=st;let notes='',sum=null,mods='';
+  try{notes=notesText();sum=summarize(st);
+    mods=MO.map(m=>{let sd=0;m.steps.forEach((_,i)=>{if(val(`st-${m.n}-${i}`))sd++});let qr=0,qa=0;m.quiz.forEach((q,i)=>{const c=val(`qz-${m.n}-${i}`);if(c!==undefined){qa++;if(+c===q[2])qr++}});
+      return `<tr><td>${m.n}. ${esc(m.title)}</td><td>${st.done[m.n]?'✓ '+esc(nice(st.done[m.n])):'—'}</td><td>${sd} of ${m.steps.length}</td><td>${qa?qr+' of '+qa:'—'}</td></tr>`}).join('')}finally{S=keep}
+  cv.innerHTML=`<div class="stats" style="margin-bottom:18px"><div class="stat dk"><b>${sum.modules_done}/${NM}</b><span>modules</span></div><div class="stat dk"><b>${sum.write_days}</b><span>days of Write the Vision</span></div><div class="stat dk"><b>${sum.steps_done}/${totalSteps}</b><span>action steps</span></div><div class="stat dk"><b>${sum.runway_days}/70</b><span>days on the runway tracker</span></div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Module</th><th>Completed</th><th>Steps</th><th>Quiz</th></tr></thead><tbody>${mods}</tbody></table></div>
+  <section class="sec"><h2>Their notes and answers</h2><textarea id="cnotes" readonly style="min-height:50vh;font-size:15px"></textarea><button class="btn p" data-act="copytxt" data-t="cnotes">Copy their notes</button></section>
+  <section class="sec panel"><h2>Reset their password</h2><p>Use this if they forget it. Pick a temporary password, set it, then tell them what it is.</p><label class="fl" for="tmppw"><b>Temporary password (at least 8 characters)</b><input id="tmppw" type="text" autocomplete="off"></label><div class="row"><button class="btn" data-act="resetpw" data-id="${esc(id)}">Set the new password</button><span class="small" id="pwmsg" role="status"></span></div></section>`;
+  document.getElementById('cnotes').value=notes.replace('SEED TO HARVEST WORKBOOK: MY NOTES','SEED TO HARVEST WORKBOOK: '+(p.data.full_name||p.data.email).toUpperCase());
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='authmode'){showAuth(b.dataset.m);return}
+  if(a==='signout'){if(dirty)await doSync();await sb.auth.signOut();UID=null;IS_COACH=false;S={v:{},done:{},rev:{},last:0};location.hash='';showAuth('in');return}
+  if(a==='copytxt'){const t=document.getElementById(b.dataset.t);if(t)copy(t.value,b);return}
+  if(a==='setcode'){const v=document.getElementById('newcode').value.trim().toUpperCase();const m=document.getElementById('codemsg');if(!/^[A-Z0-9]{4,24}$/.test(v)){m.textContent='Use 4 to 24 letters or numbers.';return}const r=await coachInvoke({action:'set_code',code:v});m.textContent=r.error||'Saved.';if(!r.error)coachView();return}
+  if(a==='resetpw'){const pw=document.getElementById('tmppw').value;const m=document.getElementById('pwmsg');if(pw.length<8){m.textContent='Use at least 8 characters.';return}const r=await coachInvoke({action:'reset_password',user_id:b.dataset.id,password:pw});m.textContent=r.error||'Done. Tell them their new password.';return}
+});
+async function boot(){
+  if(!sb){showAuth('in');return}
+  const {data:{session}}=await sb.auth.getSession();
+  if(session&&session.user)await startUser(session.user);else showAuth('in');
+}
+
+window.addEventListener('hashchange',()=>{if(UID)route()});
+boot();
+}
+
+</script>
+</body></html>

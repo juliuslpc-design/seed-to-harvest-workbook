@@ -1159,7 +1159,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementB
 
 /* ---------- accounts, saving and the coach dashboard ---------- */
 const SB_URL='https://lyprngzjktuxnzofhvex.supabase.co',SB_KEY='sb_publishable_VgqFoSFl8RK5M0yI3wxilw_rN_PHsQ5';
-const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}}):null;
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'sb-s2h-auth'}}):null;
 let syncT=null,syncing=false,dirty=false;
 function setStatus(t,bad){SYNC=t;document.querySelectorAll('.syncst').forEach(e=>{e.textContent=t;e.classList.toggle('bad',!!bad)})}
 function summarize(st){const v=st.v||{};let steps=0,qr=0,qa=0,ticks=0,runway=0;const days=new Set();
@@ -1202,7 +1202,7 @@ async function startUser(u){
   else if(local){S=Object.assign({v:{},done:{},rev:{},last:0},local);dirty=true}
   else{try{const r=localStorage.getItem(K0);if(r)S=Object.assign({v:{},done:{},rev:{},last:0},JSON.parse(r))}catch(e){}dirty=true}
   const p=await sb.from('s2h_profiles').select('full_name,email').eq('id',UID).maybeSingle();
-  if(!p.error&&!p.data){UID=null;await sb.auth.signOut();showAuth('up','This login isn\u2019t set up for the workbook yet. Create your workbook with the access code from your coach, using the same email and password.');return}
+  if(!p.error&&!p.data){UID=null;await sb.auth.signOut({scope:'local'});showAuth('up','This login isn\u2019t set up for the workbook yet. Create your workbook with the access code from your coach, using the same email and password.');return}
   ME={name:(p.data&&p.data.full_name)||'',email:(p.data&&p.data.email)||u.email||''};
   const c=await sb.rpc('s2h_is_coach');IS_COACH=c.data===true;
   document.body.classList.remove('out');
@@ -1272,7 +1272,7 @@ async function clientView(id){
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='authmode'){showAuth(b.dataset.m);return}
-  if(a==='signout'){if(dirty)await doSync();await sb.auth.signOut();UID=null;IS_COACH=false;S={v:{},done:{},rev:{},last:0};location.hash='';showAuth('in');return}
+  if(a==='signout'){if(dirty)await doSync();await sb.auth.signOut({scope:'local'});UID=null;IS_COACH=false;S={v:{},done:{},rev:{},last:0};location.hash='';showAuth('in');return}
   if(a==='copytxt'){const t=document.getElementById(b.dataset.t);if(t)copy(t.value,b);return}
   if(a==='setcode'){const v=document.getElementById('newcode').value.trim().toUpperCase();const m=document.getElementById('codemsg');if(!/^[A-Z0-9]{4,24}$/.test(v)){m.textContent='Use 4 to 24 letters or numbers.';return}const r=await coachInvoke({action:'set_code',code:v});m.textContent=r.error||'Saved.';if(!r.error)coachView();return}
   if(a==='resetpw'){const pw=document.getElementById('tmppw').value;const m=document.getElementById('pwmsg');if(pw.length<8){m.textContent='Use at least 8 characters.';return}const r=await coachInvoke({action:'reset_password',user_id:b.dataset.id,password:pw});m.textContent=r.error||'Done. Tell them their new password.';return}
